@@ -36,9 +36,9 @@ button.s{background:var(--gl);color:var(--g);border:0;border-radius:14px;padding
 button.s:active{transform:scale(.95)}
 button.d{background:#fbe3de;color:var(--r)}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.acts button{padding:10px 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;line-height:1.2}
+.acts button{border:0;background:#efe7fb;color:#5b2f9e;padding:10px 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;line-height:1.2}
 .acts .e{font-size:24px}
-.a-homework{background:#e3eaff;color:#2f3fa8}.a-namaz{background:var(--gl);color:var(--g2)}.a-attendance{background:var(--yl);color:#8a5d00}
+.acts .a-homework{background:#e3eaff;color:#2f3fa8}.acts .a-namaz{background:var(--gl);color:var(--g2)}.acts .a-attendance{background:var(--yl);color:#8a5d00}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:3px solid var(--line);border-radius:22px 22px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;box-shadow:0 -4px 14px #0f6b5222;z-index:6}
 nav button{flex:1;padding:8px 4px;border:0;background:none;font-size:14px;color:var(--m);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2}
 nav i{font-style:normal;font-size:22px}
@@ -70,7 +70,9 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmai
 import {getFirestore,collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBi56zif3URH1416Y60fqu645UGIglF7s4",authDomain:"tha-leemul-quran.firebaseapp.com",projectId:"tha-leemul-quran",storageBucket:"tha-leemul-quran.firebasestorage.app",messagingSenderId:"905746192715",appId:"1:905746192715:web:a6fc26f954dd6337f3f0ce"});
 const auth=getAuth(app),db=getFirestore(app);
-const TYPES={homework:["ഹോംവർക്ക്",5,"📚"],namaz:["നമസ്കാരം",2,"🕌"],attendance:["ഹാജർ",1,"✅"]};
+const DEF={homework:["ഹോംവർക്ക്",5,"📚"],namaz:["നമസ്കാരം",2,"🕌"],attendance:["ഹാജർ",1,"✅"]};
+let TYPES={...DEF};
+const act=t=>TYPES[t]||["(ഒഴിവാക്കിയത്)",0,"•"];
 let user,isT=false,students=[],logs=[],stars={},tab="home",cls=3,mode="in",err="",unsub=[];
 const $=s=>document.querySelector(s),wk=Date.now()-7*864e5;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -90,10 +92,16 @@ window.addLog=async(sid,type)=>{let pts=TYPES[type][1];if(isT){const v=prompt(TY
  await addDoc(collection(db,"logs"),{sid,type,pts,t:Date.now(),by:isT?"t":"p",ok:isT})};
 window.approve=id=>updateDoc(doc(db,"logs",id),{ok:true});
 window.editLog=async id=>{const l=logs.find(x=>x.id==id),v=prompt("പോയിന്റ് തിരുത്തുക (0 = ഒഴിവാക്കുക)",l.pts);if(v===null)return;+v?updateDoc(doc(db,"logs",id),{pts:+v}):deleteDoc(doc(db,"logs",id))};
+const alist=()=>Object.keys(TYPES).map(id=>({id,name:TYPES[id][0],pts:TYPES[id][1],icon:TYPES[id][2]}));
+const saveActs=l=>setDoc(doc(db,"settings","activities"),{list:l});
+window.addAct=async()=>{const n=$("#an").value.trim();if(!n)return;await saveActs([...alist(),{id:"a"+Date.now(),name:n,icon:$("#ai").value,pts:+$("#ap").value||1}])};
+window.editAct=async id=>{const a=TYPES[id],n=prompt("പേര്",a[0]);if(n===null)return;const p=prompt("പോയിന്റ്",a[1]);if(p===null)return;await saveActs(alist().map(x=>x.id==id?{...x,name:n.trim()||x.name,pts:+p||x.pts}:x))};
+window.delAct=async id=>{if(alist().length<2){alert("ഒരു ആക്ടിവിറ്റിയെങ്കിലും വേണം");return}if(confirm("ഈ ആക്ടിവിറ്റി ഒഴിവാക്കണോ? പഴയ പോയിന്റുകൾ നിലനിൽക്കും."))await saveActs(alist().filter(x=>x.id!=id))};
 window.setStar=(c,sid)=>setDoc(doc(db,"settings","star"+c),{sid,t:Date.now()});
 function start(){
  unsub.push(onSnapshot(collection(db,"students"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
  unsub.push(onSnapshot(collection(db,"logs"),s=>{logs=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+ unsub.push(onSnapshot(doc(db,"settings","activities"),d=>{TYPES=d.exists()?Object.fromEntries(d.data().list.map(a=>[a.id,[a.name,a.pts,a.icon]])):{...DEF};render()}));
  [3,8].forEach(c=>unsub.push(onSnapshot(doc(db,"settings","star"+c),d=>{stars[c]=d.exists()?d.data():null;render()})));
 }
 onAuthStateChanged(auth,async u=>{user=u;$("#out").style.display=u?"":"none";if(!u){render();return}
@@ -107,9 +115,10 @@ const navBtn=(k,i,l)=>`<button class="${tab==k?"on":""}" onclick="go('${k}')"><i
 function render(){const A=$("#app"),N=$("#nav");
  if(!user){N.innerHTML="";A.innerHTML=`<div class=bism>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="card plain"><h3 style="margin-top:0">${mode=="in"?"👋 ലോഗിൻ":"👨‍👩‍👧 രക്ഷിതാവ് രജിസ്റ്റർ"}</h3><input id=em type=email placeholder="ഇമെയിൽ"><input id=pw type=password placeholder="പാസ്‌വേഡ്"><button class=p onclick="login()">${mode=="in"?"പ്രവേശിക്കുക":"അക്കൗണ്ട് ഉണ്ടാക്കുക"}</button><p class=err>${err}</p><p class=sm style="text-align:center;margin-bottom:0" onclick="setMode('${mode=="in"?"up":"in"}')"><u>${mode=="in"?"രക്ഷിതാവാണോ? പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക":"ലോഗിനിലേക്ക് മടങ്ങുക"}</u></p></div>`;return}
  if(window.noTeacher&&!isT){A.innerHTML=`<div class="card plain"><b>അധ്യാപകനായി ഉറപ്പിക്കണോ?</b><p class=sm>അധ്യാപകനാണെങ്കിൽ മാത്രം അമർത്തുക. ഇത് ഒരിക്കൽ മാത്രം.</p><button class=p onclick="claim()">ഞാൻ അധ്യാപകനാണ്</button></div>`;N.innerHTML="";return}
- if(isT){N.innerHTML=navBtn("students","🧒","കുട്ടികൾ")+navBtn("points","⭐","പോയിന്റ്")+navBtn("rank","🏆","റാങ്ക്");
+ if(isT){N.innerHTML=navBtn("students","🧒","കുട്ടികൾ")+navBtn("points","⭐","പോയിന്റ്")+navBtn("acts","🎯","ആക്ടിവിറ്റി")+navBtn("rank","🏆","റാങ്ക്");
   if(tab=="students")A.innerHTML=`<div class="card plain"><b>➕ പുതിയ കുട്ടി</b><input id=sn placeholder="പേര്"><select id=sc><option value=3>3-ാം ക്ലാസ്<option value=8>8-ാം ക്ലാസ്</select><input id=sp type=email placeholder="രക്ഷിതാവിന്റെ ഇമെയിൽ"><button class=p onclick="addStudent()">ചേർക്കുക</button></div>`+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card row c${s.class}"><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>${esc(s.parent||"രക്ഷിതാവ് ഇല്ല")}</span></span></span><span style="white-space:nowrap"><button class=s onclick="editParent('${s.id}')">✎</button> <button class="s d" onclick="delStudent('${s.id}')">✕</button></span></div>`).join("")||empty("🌱","ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"));
-  if(tab=="points"){const pend=logs.filter(l=>!l.ok);A.innerHTML=(pend.length?`<h3 style="margin-top:0">⏳ അനുമതി കാത്തിരിക്കുന്നവ</h3>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid);return `<div class="card pendc row"><span>${esc(s?s.name:"?")} - ${TYPES[l.type][2]} ${TYPES[l.type][0]} <span class=pend>${l.pts}</span></span><span style="white-space:nowrap"><button class=s onclick="approve('${l.id}')">✓</button> <button class="s d" onclick="editLog('${l.id}')">✎</button></span></div>`}).join(""):"")+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span class=nm>${esc(s.name)}</span></span><span class=pts>${tot(s.id)} <small>⭐</small></span></div><div class=acts>${Object.keys(TYPES).map(k=>`<button class="a-${k}" onclick="addLog('${s.id}','${k}')"><span class=e>${TYPES[k][2]}</span>${TYPES[k][0]}</button>`).join("")}</div></div>`).join("")||empty("🌱","ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))}
+  if(tab=="points"){const pend=logs.filter(l=>!l.ok);A.innerHTML=(pend.length?`<h3 style="margin-top:0">⏳ അനുമതി കാത്തിരിക്കുന്നവ</h3>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid);return `<div class="card pendc row"><span>${esc(s?s.name:"?")} - ${act(l.type)[2]} ${act(l.type)[0]} <span class=pend>${l.pts}</span></span><span style="white-space:nowrap"><button class=s onclick="approve('${l.id}')">✓</button> <button class="s d" onclick="editLog('${l.id}')">✎</button></span></div>`}).join(""):"")+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span class=nm>${esc(s.name)}</span></span><span class=pts>${tot(s.id)} <small>⭐</small></span></div><div class=acts>${Object.keys(TYPES).map(k=>`<button class="a-${k}" onclick="addLog('${s.id}','${k}')"><span class=e>${TYPES[k][2]}</span>${TYPES[k][0]}</button>`).join("")}</div></div>`).join("")||empty("🌱","ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))}
+  if(tab=="acts")A.innerHTML=`<div class="card plain"><b>➕ പുതിയ ആക്ടിവിറ്റി</b><input id=an placeholder="പേര് (ഉദാ: ഖുർആൻ പാരായണം)"><select id=ai>${["📖","📚","🕌","✅","🌙","🤲","✏️","🎨","🧹","🏃","🎤","🏆","⭐"].map(e=>`<option>${e}`).join("")}</select><input id=ap type=number inputmode=numeric placeholder="പോയിന്റ് (ഉദാ: 3)"><button class=p onclick="addAct()">ചേർക്കുക</button></div><h3>ഇപ്പോഴുള്ള ആക്ടിവിറ്റികൾ</h3>`+Object.keys(TYPES).map(k=>`<div class="card plain row"><span class=who><span class=rk>${TYPES[k][2]}</span><span><span class=nm>${esc(TYPES[k][0])}</span><br><span class=sm>${TYPES[k][1]} പോയിന്റ്</span></span></span><span style="white-space:nowrap"><button class=s onclick="editAct('${k}')">✎</button> <button class="s d" onclick="delAct('${k}')">✕</button></span></div>`).join("");
   if(tab=="rank")A.innerHTML=clsTabs()+starBox(cls)+`<div class=sm style="margin-bottom:10px">താരത്തെ തിരഞ്ഞെടുക്കാൻ കുട്ടിയുടെ പേരിന് അടുത്തുള്ള ⭐ അമർത്തുക</div>`+(rank(cls).map((s,i)=>`<div class="card row c${cls}"><span class=who><span class=rk>${medal(i)}</span><span class=nm>${esc(s.name)}</span> <button class=s onclick="setStar(${cls},'${s.id}')">⭐</button></span><span class=pts>${s.p}</span></div>`).join("")||empty("🌱","കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല"));
  }else{N.innerHTML=navBtn("home","🏠","എന്റെ കുട്ടികൾ")+navBtn("rank","🏆","റാങ്ക്");
   const mine=students.filter(s=>(s.parent||"")==user.email.toLowerCase());
