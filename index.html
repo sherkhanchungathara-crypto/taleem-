@@ -3,28 +3,66 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ta'leem Student Tracker</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#1f6b4f">
+<meta name="theme-color" content="#0f6b52">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#1f6b4f;--gl:#e3f0e8;--y:#f2c14e;--bg:#f4f7f2;--t:#1c2b24;--m:#5f7068;--r:#b3402f}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Malayalam",sans-serif;background:var(--bg);color:var(--t);padding-bottom:70px}
-header{background:var(--g);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-header b{font-size:18px}header button{background:none;border:1px solid #fff8;color:#fff;border-radius:8px;padding:6px 10px}
-main{padding:14px;max-width:640px;margin:auto}
-.card{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid #dbe5de}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h3{margin:14px 0 8px;font-size:16px}
-input,select{width:100%;padding:11px;border:1px solid #b9c8bf;border-radius:8px;font-size:16px;margin:4px 0 8px;background:#fff}
-button.p{background:var(--g);color:#fff;border:0;border-radius:8px;padding:11px 14px;font-size:15px;width:100%}
-button.s{background:var(--gl);color:var(--g);border:0;border-radius:8px;padding:8px 10px;font-size:14px}
-button.d{background:#f7e3df;color:var(--r)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cdd9d1}
-nav button{flex:1;padding:14px 4px;border:0;background:none;font-size:14px;color:var(--m)}nav button.on{color:var(--g);font-weight:700;border-top:3px solid var(--g)}
-.pts{font-size:22px;font-weight:700;color:var(--g)}.star{background:var(--y);border-radius:12px;padding:12px;margin-bottom:12px}
-.rk{width:28px;height:28px;border-radius:50%;background:var(--gl);display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-right:8px}
-.sm{color:var(--m);font-size:13px}.err{color:var(--r);font-size:14px}.pend{background:#fff4d6;border-radius:6px;padding:2px 6px;font-size:12px}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1}.tabs .on{background:var(--g);color:#fff}
+:root{--g:#0f6b52;--g2:#09483a;--gl:#dff3ea;--y:#f5b82e;--yl:#fff3cc;--bg:#eef7f2;--t:#17302a;--m:#5b7168;--r:#c2412e;--c3:#14a06f;--c8:#4152c4;--line:#cfe3d8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Baloo Chettan 2","Noto Sans Malayalam",system-ui,sans-serif;font-size:16px;background:var(--bg);color:var(--t);padding-bottom:84px}
+header{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4l4.6 11.4L40 12l-3.4 11.4L48 28l-11.4 4.6L40 44l-11.4-3.4L24 52l-4.6-11.4L8 44l3.4-11.4L0 28l11.4-4.6L8 12l11.4 3.4z' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--y);border-radius:0 0 22px 22px;box-shadow:0 4px 14px #0f6b5233}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--y);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 0 #c58f12}
+.brand b{font-size:21px;line-height:1.1;display:block}
+.ar{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:15px;opacity:.9;line-height:1.3}
+header button{background:#ffffff22;border:1px solid #fff6;color:#fff;border-radius:12px;padding:7px 12px;font:inherit;font-size:14px}
+main{padding:16px 14px;max-width:640px;margin:auto}
+.bism{text-align:center;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:28px;line-height:1.8;color:var(--g2);margin:6px 0 14px}
+.card{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;border:2px solid var(--line);border-left:8px solid var(--ac,var(--line));box-shadow:0 3px 0 #cfe3d8}
+.card.c3{--ac:var(--c3)}.card.c8{--ac:var(--c8)}
+.card.plain{border-left-width:2px}
+.card.pendc{background:var(--yl);border-color:#f0d78a;border-left-color:var(--y);box-shadow:0 3px 0 #ecd58a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ac,var(--g));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.nm{font-size:18px;font-weight:700;line-height:1.2}
+h3{margin:18px 0 10px;font-size:18px;color:var(--g2)}
+input,select{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px;margin:5px 0 9px;background:#fbfefc;color:var(--t)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+button{font-family:inherit;cursor:pointer}
+button.p{background:var(--g);color:#fff;border:0;border-radius:16px;padding:13px 16px;font-size:18px;font-weight:700;width:100%;box-shadow:0 4px 0 var(--g2);transition:transform .08s,box-shadow .08s}
+button.p:active{transform:translateY(3px);box-shadow:0 1px 0 var(--g2)}
+button.s{background:var(--gl);color:var(--g);border:0;border-radius:14px;padding:9px 12px;font-size:15px;font-weight:700}
+button.s:active{transform:scale(.95)}
+button.d{background:#fbe3de;color:var(--r)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.acts button{padding:10px 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;line-height:1.2}
+.acts .e{font-size:24px}
+.a-homework{background:#e3eaff;color:#2f3fa8}.a-namaz{background:var(--gl);color:var(--g2)}.a-attendance{background:var(--yl);color:#8a5d00}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:3px solid var(--line);border-radius:22px 22px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;box-shadow:0 -4px 14px #0f6b5222;z-index:6}
+nav button{flex:1;padding:8px 4px;border:0;background:none;font-size:14px;color:var(--m);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2}
+nav i{font-style:normal;font-size:22px}
+nav button.on{color:var(--g2);font-weight:700;background:var(--gl)}
+.pts{font-size:24px;font-weight:700;color:var(--g);white-space:nowrap}
+.pts small{font-size:14px;color:var(--m);font-weight:500}
+.star{background:linear-gradient(135deg,#ffd66b,#f5b82e);border-radius:22px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;border:2px solid #e0a31a;box-shadow:0 4px 0 #c58f12;color:#4a3300}
+.bigstar{font-size:46px;animation:glow 2.4s ease-in-out 3}
+@keyframes glow{50%{transform:scale(1.18) rotate(8deg)}}
+.sname{font-size:24px;font-weight:700;line-height:1.2}
+.rk{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gl);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.sm{color:var(--m);font-size:14px}.err{color:var(--r);font-size:15px;margin:6px 0}
+.sm2{font-size:14px;font-weight:500;opacity:.85}
+.pend{background:#fff;border-radius:10px;padding:2px 8px;font-size:14px;font-weight:700}
+.chip{display:inline-block;background:var(--ac,var(--g));color:#fff;border-radius:10px;padding:1px 9px;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:12px;border-radius:16px;font-size:16px;font-weight:700;background:#fff;color:var(--m);border:2px solid var(--line)}
+.tabs .t3.on{background:var(--c3);color:#fff;border-color:var(--c3);box-shadow:0 3px 0 #0d7a55}
+.tabs .t8.on{background:var(--c8);color:#fff;border-color:var(--c8);box-shadow:0 3px 0 #2d3a99}
+.empty{text-align:center;padding:26px 12px;color:var(--m)}
+.empty .e{font-size:44px;display:block}
+@media (prefers-reduced-motion:reduce){.bigstar{animation:none}}
 </style></head><body>
-<header><b>Ta'leem ⭐</b><button id="out" style="display:none" onclick="logout()">പുറത്തുകടക്കുക</button></header>
+<header><div class="brand"><div class="logo">📖</div><div><b>Ta'leem</b><span class="ar">تعليم القرآن</span></div></div><button id="out" style="display:none" onclick="logout()">പുറത്തുകടക്കുക</button></header>
 <main id="app"></main><nav id="nav"></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -32,12 +70,15 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmai
 import {getFirestore,collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBi56zif3URH1416Y60fqu645UGIglF7s4",authDomain:"tha-leemul-quran.firebaseapp.com",projectId:"tha-leemul-quran",storageBucket:"tha-leemul-quran.firebasestorage.app",messagingSenderId:"905746192715",appId:"1:905746192715:web:a6fc26f954dd6337f3f0ce"});
 const auth=getAuth(app),db=getFirestore(app);
-const TYPES={homework:["ഹോംവർക്ക്",5],namaz:["നമസ്കാരം",2],attendance:["ഹാജർ",1]};
+const TYPES={homework:["ഹോംവർക്ക്",5,"📚"],namaz:["നമസ്കാരം",2,"🕌"],attendance:["ഹാജർ",1,"✅"]};
 let user,isT=false,students=[],logs=[],stars={},tab="home",cls=3,mode="in",err="",unsub=[];
 const $=s=>document.querySelector(s),wk=Date.now()-7*864e5;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tot=(id,weekly)=>logs.filter(l=>l.sid==id&&l.ok&&(!weekly||l.t>wk)).reduce((a,l)=>a+l.pts,0);
 const rank=(c,weekly)=>students.filter(s=>s.class==c).map(s=>({...s,p:tot(s.id,weekly)})).sort((a,b)=>b.p-a.p);
+const av=n=>`<span class=av>${esc(Array.from(n||"?")[0])}</span>`;
+const medal=i=>i<3?["🥇","🥈","🥉"][i]:i+1;
+const empty=(e,t)=>`<div class="card plain empty"><span class=e>${e}</span>${t}</div>`;
 window.logout=()=>{unsub.forEach(u=>u());unsub=[];signOut(auth)};
 window.go=t=>{tab=t;render()};window.setCls=c=>{cls=c;render()};window.setMode=m=>{mode=m;err="";render()};
 window.login=async()=>{const e=$("#em").value.trim(),p=$("#pw").value;try{mode=="in"?await signInWithEmailAndPassword(auth,e,p):await createUserWithEmailAndPassword(auth,e,p)}catch(x){err="പ്രവേശിക്കാൻ കഴിഞ്ഞില്ല: ഇമെയിൽ/പാസ്‌വേഡ് പരിശോധിക്കുക (പാസ്‌വേഡ് 6+ അക്ഷരം)";render()}};
@@ -59,19 +100,20 @@ onAuthStateChanged(auth,async u=>{user=u;$("#out").style.display=u?"":"none";if(
  try{const t=await getDoc(doc(db,"settings","teacher"));isT=t.exists()&&t.data().uid==u.uid;window.noTeacher=!t.exists()}catch(e){}
  tab=isT?"students":"home";start();render()});
 function starBox(c){const sp=stars[c],r=rank(c,true),auto=r[0]&&r[0].p>0?r[0]:null;const s=sp?students.find(x=>x.id==sp.sid):auto;
- return `<div class="star"><b>⭐ ${c}-ാം ക്ലാസ് - ഈ ആഴ്ചയിലെ താരം</b><br>${s?esc(s.name)+(sp?"":" <span class=sm>(ഏറ്റവും കൂടുതൽ പോയിന്റ്)</span>"):"ഇതുവരെ ആരുമില്ല"}</div>`}
-function rankList(c){return rank(c).map((s,i)=>`<div class="card row"><span><span class="rk">${i+1}</span>${esc(s.name)}</span><span class="pts">${s.p}</span></div>`).join("")||'<p class=sm>കുട്ടികളില്ല</p>'}
-const clsTabs=()=>`<div class="tabs"><button class="s ${cls==3?"on":""}" onclick="setCls(3)">3-ാം ക്ലാസ്</button><button class="s ${cls==8?"on":""}" onclick="setCls(8)">8-ാം ക്ലാസ്</button></div>`;
+ return `<div class="star"><div class=bigstar>⭐</div><div><div class=sm2>${c}-ാം ക്ലാസ് · ഈ ആഴ്ചയിലെ താരം</div><div class=sname>${s?esc(s.name):"ഇതുവരെ ആരുമില്ല"}</div>${s&&!sp?"<div class=sm2>ഏറ്റവും കൂടുതൽ പോയിന്റ്</div>":""}</div></div>`}
+function rankList(c){return rank(c).map((s,i)=>`<div class="card row c${c}"><span class=who><span class=rk>${medal(i)}</span><span class=nm>${esc(s.name)}</span></span><span class=pts>${s.p} <small>പോയിന്റ്</small></span></div>`).join("")||empty("🌱","കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല")}
+const clsTabs=()=>`<div class="tabs"><button class="t3 ${cls==3?"on":""}" onclick="setCls(3)">3-ാം ക്ലാസ്</button><button class="t8 ${cls==8?"on":""}" onclick="setCls(8)">8-ാം ക്ലാസ്</button></div>`;
+const navBtn=(k,i,l)=>`<button class="${tab==k?"on":""}" onclick="go('${k}')"><i>${i}</i>${l}</button>`;
 function render(){const A=$("#app"),N=$("#nav");
- if(!user){N.innerHTML="";A.innerHTML=`<div class=card><h3 style="margin-top:0">${mode=="in"?"ലോഗിൻ":"രക്ഷിതാവ് രജിസ്റ്റർ"}</h3><input id=em type=email placeholder="ഇമെയിൽ"><input id=pw type=password placeholder="പാസ്‌വേഡ്"><button class=p onclick="login()">${mode=="in"?"പ്രവേശിക്കുക":"അക്കൗണ്ട് ഉണ്ടാക്കുക"}</button><p class=err>${err}</p><p class=sm style="text-align:center" onclick="setMode('${mode=="in"?"up":"in"}')"><u>${mode=="in"?"രക്ഷിതാവാണോ? പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക":"ലോഗിനിലേക്ക് മടങ്ങുക"}</u></p></div>`;return}
- if(window.noTeacher&&!isT){A.innerHTML=`<div class=card><b>അധ്യാപകനായി ഉറപ്പിക്കണോ?</b><p class=sm>അധ്യാപകനാണെങ്കിൽ മാത്രം അമർത്തുക. ഇത് ഒരിക്കൽ മാത്രം.</p><button class=p onclick="claim()">ഞാൻ അധ്യാപകനാണ്</button></div>`;N.innerHTML="";return}
- if(isT){N.innerHTML=[["students","കുട്ടികൾ"],["points","പോയിന്റ്"],["rank","റാങ്ക്"]].map(([k,l])=>`<button class="${tab==k?"on":""}" onclick="go('${k}')">${l}</button>`).join("");
-  if(tab=="students")A.innerHTML=`<div class=card><b>പുതിയ കുട്ടി</b><input id=sn placeholder="പേര്"><select id=sc><option value=3>3-ാം ക്ലാസ്<option value=8>8-ാം ക്ലാസ്</select><input id=sp type=email placeholder="രക്ഷിതാവിന്റെ ഇമെയിൽ"><button class=p onclick="addStudent()">ചേർക്കുക</button></div>`+clsTabs()+students.filter(s=>s.class==cls).map(s=>`<div class="card row"><span>${esc(s.name)}<br><span class=sm>${esc(s.parent||"രക്ഷിതാവ് ഇല്ല")}</span></span><span><button class=s onclick="editParent('${s.id}')">✎</button> <button class="s d" onclick="delStudent('${s.id}')">✕</button></span></div>`).join("")||'';
-  if(tab=="points"){const pend=logs.filter(l=>!l.ok);A.innerHTML=(pend.length?`<h3>അനുമതി കാത്തിരിക്കുന്നവ</h3>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid);return `<div class="card row"><span>${esc(s?s.name:"?")} - ${TYPES[l.type][0]} <span class=pend>${l.pts}</span></span><span><button class=s onclick="approve('${l.id}')">✓</button> <button class="s d" onclick="editLog('${l.id}')">✎</button></span></div>`}).join(""):"")+clsTabs()+students.filter(s=>s.class==cls).map(s=>`<div class=card><div class=row><b>${esc(s.name)}</b><span class=pts>${tot(s.id)}</span></div><div class=row style="margin-top:6px">${Object.keys(TYPES).map(k=>`<button class=s onclick="addLog('${s.id}','${k}')">${TYPES[k][0]}</button>`).join("")}</div></div>`).join("")}
-  if(tab=="rank")A.innerHTML=clsTabs()+starBox(cls)+`<div class=sm style="margin-bottom:8px">താരത്തെ തിരഞ്ഞെടുക്കാൻ കുട്ടിയുടെ പേരിൽ ⭐ അമർത്തുക</div>`+rank(cls).map((s,i)=>`<div class="card row"><span><span class="rk">${i+1}</span>${esc(s.name)} <button class=s onclick="setStar(${cls},'${s.id}')">⭐</button></span><span class=pts>${s.p}</span></div>`).join("");
- }else{N.innerHTML=[["home","എന്റെ കുട്ടികൾ"],["rank","റാങ്ക്"]].map(([k,l])=>`<button class="${tab==k?"on":""}" onclick="go('${k}')">${l}</button>`).join("");
+ if(!user){N.innerHTML="";A.innerHTML=`<div class=bism>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="card plain"><h3 style="margin-top:0">${mode=="in"?"👋 ലോഗിൻ":"👨‍👩‍👧 രക്ഷിതാവ് രജിസ്റ്റർ"}</h3><input id=em type=email placeholder="ഇമെയിൽ"><input id=pw type=password placeholder="പാസ്‌വേഡ്"><button class=p onclick="login()">${mode=="in"?"പ്രവേശിക്കുക":"അക്കൗണ്ട് ഉണ്ടാക്കുക"}</button><p class=err>${err}</p><p class=sm style="text-align:center;margin-bottom:0" onclick="setMode('${mode=="in"?"up":"in"}')"><u>${mode=="in"?"രക്ഷിതാവാണോ? പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക":"ലോഗിനിലേക്ക് മടങ്ങുക"}</u></p></div>`;return}
+ if(window.noTeacher&&!isT){A.innerHTML=`<div class="card plain"><b>അധ്യാപകനായി ഉറപ്പിക്കണോ?</b><p class=sm>അധ്യാപകനാണെങ്കിൽ മാത്രം അമർത്തുക. ഇത് ഒരിക്കൽ മാത്രം.</p><button class=p onclick="claim()">ഞാൻ അധ്യാപകനാണ്</button></div>`;N.innerHTML="";return}
+ if(isT){N.innerHTML=navBtn("students","🧒","കുട്ടികൾ")+navBtn("points","⭐","പോയിന്റ്")+navBtn("rank","🏆","റാങ്ക്");
+  if(tab=="students")A.innerHTML=`<div class="card plain"><b>➕ പുതിയ കുട്ടി</b><input id=sn placeholder="പേര്"><select id=sc><option value=3>3-ാം ക്ലാസ്<option value=8>8-ാം ക്ലാസ്</select><input id=sp type=email placeholder="രക്ഷിതാവിന്റെ ഇമെയിൽ"><button class=p onclick="addStudent()">ചേർക്കുക</button></div>`+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card row c${s.class}"><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>${esc(s.parent||"രക്ഷിതാവ് ഇല്ല")}</span></span></span><span style="white-space:nowrap"><button class=s onclick="editParent('${s.id}')">✎</button> <button class="s d" onclick="delStudent('${s.id}')">✕</button></span></div>`).join("")||empty("🌱","ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"));
+  if(tab=="points"){const pend=logs.filter(l=>!l.ok);A.innerHTML=(pend.length?`<h3 style="margin-top:0">⏳ അനുമതി കാത്തിരിക്കുന്നവ</h3>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid);return `<div class="card pendc row"><span>${esc(s?s.name:"?")} - ${TYPES[l.type][2]} ${TYPES[l.type][0]} <span class=pend>${l.pts}</span></span><span style="white-space:nowrap"><button class=s onclick="approve('${l.id}')">✓</button> <button class="s d" onclick="editLog('${l.id}')">✎</button></span></div>`}).join(""):"")+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span class=nm>${esc(s.name)}</span></span><span class=pts>${tot(s.id)} <small>⭐</small></span></div><div class=acts>${Object.keys(TYPES).map(k=>`<button class="a-${k}" onclick="addLog('${s.id}','${k}')"><span class=e>${TYPES[k][2]}</span>${TYPES[k][0]}</button>`).join("")}</div></div>`).join("")||empty("🌱","ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))}
+  if(tab=="rank")A.innerHTML=clsTabs()+starBox(cls)+`<div class=sm style="margin-bottom:10px">താരത്തെ തിരഞ്ഞെടുക്കാൻ കുട്ടിയുടെ പേരിന് അടുത്തുള്ള ⭐ അമർത്തുക</div>`+(rank(cls).map((s,i)=>`<div class="card row c${cls}"><span class=who><span class=rk>${medal(i)}</span><span class=nm>${esc(s.name)}</span> <button class=s onclick="setStar(${cls},'${s.id}')">⭐</button></span><span class=pts>${s.p}</span></div>`).join("")||empty("🌱","കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല"));
+ }else{N.innerHTML=navBtn("home","🏠","എന്റെ കുട്ടികൾ")+navBtn("rank","🏆","റാങ്ക്");
   const mine=students.filter(s=>(s.parent||"")==user.email.toLowerCase());
-  if(tab=="home")A.innerHTML=mine.length?mine.map(s=>`<div class=card><div class=row><b>${esc(s.name)}</b><span class=pts>${tot(s.id)}</span></div><div class=sm>${s.class}-ാം ക്ലാസ് · ഈ ആഴ്ച ${tot(s.id,1)}</div><div class=row style="margin-top:8px">${Object.keys(TYPES).map(k=>`<button class=s onclick="addLog('${s.id}','${k}');alert('അധ്യാപകന്റെ അനുമതിക്ക് അയച്ചു')">+ ${TYPES[k][0]}</button>`).join("")}</div></div>`).join(""):`<div class=card>നിങ്ങളുടെ ഇമെയിലിൽ കുട്ടികളെ ചേർത്തിട്ടില്ല. അധ്യാപകനോട് പറയുക.<br><span class=sm>${esc(user.email)}</span></div>`;
+  if(tab=="home")A.innerHTML=mine.length?mine.map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=chip>${s.class}-ാം ക്ലാസ്</span> <span class=sm>ഈ ആഴ്ച ${tot(s.id,1)}</span></span></span><span class=pts>${tot(s.id)} <small>⭐</small></span></div><div class=acts>${Object.keys(TYPES).map(k=>`<button class="a-${k}" onclick="addLog('${s.id}','${k}');alert('അധ്യാപകന്റെ അനുമതിക്ക് അയച്ചു')"><span class=e>${TYPES[k][2]}</span>+ ${TYPES[k][0]}</button>`).join("")}</div></div>`).join(""):`<div class="card plain empty"><span class=e>👀</span>നിങ്ങളുടെ ഇമെയിലിൽ കുട്ടികളെ ചേർത്തിട്ടില്ല. അധ്യാപകനോട് പറയുക.<br><span class=sm>${esc(user.email)}</span></div>`;
   if(tab=="rank"){const c=mine[0]?mine[0].class:cls;A.innerHTML=clsTabs()+starBox(cls)+rankList(cls)}
  }}
 render();
