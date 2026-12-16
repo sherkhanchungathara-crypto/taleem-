@@ -1,68 +1,121 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ta'leem Student Tracker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ta'leem</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#0f6b52">
+<meta name="theme-color" content="#04251d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0f6b52;--g2:#09483a;--gl:#dff3ea;--y:#f5b82e;--yl:#fff3cc;--bg:#eef7f2;--t:#17302a;--m:#5b7168;--r:#c2412e;--c3:#14a06f;--c8:#4152c4;--line:#cfe3d8}
+:root{--em:#0d5c47;--em2:#06352a;--em3:#04251d;--gold:#d9b25f;--gold2:#f1dfae;--bg:#f2f5f3;--ink:#0e211b;--mut:#66786f;--line:#e2e9e5;--c3:#0e9f7e;--c8:#4a55c9;--r:#b3402a;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 6l5.5 11.2L46 15l-2.2 12.3L56 28l-12.2.7L46 41l-12.5-2.2L28 50l-5.5-11.2L10 41l2.2-12.3L0 28l12.2-.7L10 15l12.5 2.2z' fill='none' stroke='%23d9b25f' stroke-opacity='.15'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Baloo Chettan 2","Noto Sans Malayalam",system-ui,sans-serif;font-size:16px;background:var(--bg);color:var(--t);padding-bottom:84px}
-header{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4l4.6 11.4L40 12l-3.4 11.4L48 28l-11.4 4.6L40 44l-11.4-3.4L24 52l-4.6-11.4L8 44l3.4-11.4L0 28l11.4-4.6L8 12l11.4 3.4z' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--y);border-radius:0 0 22px 22px;box-shadow:0 4px 14px #0f6b5233}
+body{margin:0;font-family:"Anek Malayalam","Noto Sans Malayalam",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.45;padding-bottom:100px}
+body.auth{background:var(--em3);padding-bottom:0}
+body.auth header,body.auth nav{display:none}
+body.auth main{max-width:none;padding:0}
+svg{display:block}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--em3);background-image:var(--pat);color:#fff;border-bottom:1px solid #ffffff14}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;border-radius:14px;background:var(--y);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 0 #c58f12}
-.brand b{font-size:21px;line-height:1.1;display:block}
-.ar{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:15px;opacity:.9;line-height:1.3}
-header button{background:#ffffff22;border:1px solid #fff6;color:#fff;border-radius:12px;padding:7px 12px;font:inherit;font-size:14px}
+.brand .mk{width:36px;height:36px}
+.brand b{font-size:18px;letter-spacing:.3px;display:block;line-height:1.1}
+.brand span{font-family:"Noto Naskh Arabic",serif;color:var(--gold2);font-size:13px}
+.hb{width:40px;height:40px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;display:grid;place-items:center;padding:0}
+.hb svg{width:19px;height:19px}
 main{padding:16px 14px;max-width:640px;margin:auto}
-.bism{text-align:center;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:28px;line-height:1.8;color:var(--g2);margin:6px 0 14px}
-.card{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;border:2px solid var(--line);border-left:8px solid var(--ac,var(--line));box-shadow:0 3px 0 #cfe3d8}
+.in>*{animation:up .38s both}.in>*:nth-child(2){animation-delay:.04s}.in>*:nth-child(3){animation-delay:.08s}.in>*:nth-child(4){animation-delay:.12s}.in>*:nth-child(n+5){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin-bottom:18px;color:#fff;background:radial-gradient(120% 150% at 100% 0%,#157a63 0%,transparent 58%),linear-gradient(160deg,var(--em2),var(--em3));box-shadow:0 16px 32px -16px #04251dcc}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--pat);opacity:.9;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.sal{font-family:"Noto Naskh Arabic",serif;font-size:26px;color:var(--gold2);line-height:1.6}
+.hero h2{margin:0;font-size:21px;font-weight:600}
+.hero .dt{font-size:13px;color:#b9d6cb;margin:2px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#ffffff14;border:1px solid #ffffff22;border-radius:16px;padding:11px 6px;text-align:center}
+.stat b{display:block;font-size:23px;font-weight:700;line-height:1.15}
+.stat span{font-size:12px;color:#cfe5dc}
+.stat.g b{color:var(--gold)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px #0e211b0a,0 10px 22px -14px #0e211b33}
 .card.c3{--ac:var(--c3)}.card.c8{--ac:var(--c8)}
-.card.plain{border-left-width:2px}
-.card.pendc{background:var(--yl);border-color:#f0d78a;border-left-color:var(--y);box-shadow:0 3px 0 #ecd58a}
+.card.pend{border-color:#ecd9a4;background:linear-gradient(180deg,#fffaf0,#fff)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.who{display:flex;align-items:center;gap:10px;min-width:0}
-.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ac,var(--g));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
-.nm{font-size:18px;font-weight:700;line-height:1.2}
-h3{margin:18px 0 10px;font-size:18px;color:var(--g2)}
-input,select{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px;margin:5px 0 9px;background:#fbfefc;color:var(--t)}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.av{flex:none;width:46px;height:46px;border-radius:16px;background:var(--ac,var(--em));color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;box-shadow:inset 0 -6px 12px #0003}
+.nm{font-weight:600;font-size:17px;line-height:1.25}
+.sm{color:var(--mut);font-size:13px}
+.pts{text-align:right;white-space:nowrap;line-height:1.1}
+.pts b{font-size:26px;font-weight:700;color:var(--em)}
+.pts small{display:block;font-size:11.5px;color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:0 10px;border-radius:99px;background:var(--ac,var(--em));color:#fff}
+.sec{margin:22px 2px 10px;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--mut)}
 button{font-family:inherit;cursor:pointer}
-button.p{background:var(--g);color:#fff;border:0;border-radius:16px;padding:13px 16px;font-size:18px;font-weight:700;width:100%;box-shadow:0 4px 0 var(--g2);transition:transform .08s,box-shadow .08s}
-button.p:active{transform:translateY(3px);box-shadow:0 1px 0 var(--g2)}
-button.s{background:var(--gl);color:var(--g);border:0;border-radius:14px;padding:9px 12px;font-size:15px;font-weight:700}
-button.s:active{transform:scale(.95)}
-button.d{background:#fbe3de;color:var(--r)}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.acts button{border:0;background:#efe7fb;color:#5b2f9e;padding:10px 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;line-height:1.2}
-.acts .e{font-size:24px}
-.acts .a-homework{background:#e3eaff;color:#2f3fa8}.acts .a-namaz{background:var(--gl);color:var(--g2)}.acts .a-attendance{background:var(--yl);color:#8a5d00}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:3px solid var(--line);border-radius:22px 22px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;box-shadow:0 -4px 14px #0f6b5222;z-index:6}
-nav button{flex:1;padding:8px 4px;border:0;background:none;font-size:14px;color:var(--m);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2}
-nav i{font-style:normal;font-size:22px}
-nav button.on{color:var(--g2);font-weight:700;background:var(--gl)}
-.pts{font-size:24px;font-weight:700;color:var(--g);white-space:nowrap}
-.pts small{font-size:14px;color:var(--m);font-weight:500}
-.star{background:linear-gradient(135deg,#ffd66b,#f5b82e);border-radius:22px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;border:2px solid #e0a31a;box-shadow:0 4px 0 #c58f12;color:#4a3300}
-.bigstar{font-size:46px;animation:glow 2.4s ease-in-out 3}
-@keyframes glow{50%{transform:scale(1.18) rotate(8deg)}}
-.sname{font-size:24px;font-weight:700;line-height:1.2}
-.rk{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gl);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
-.sm{color:var(--m);font-size:14px}.err{color:var(--r);font-size:15px;margin:6px 0}
-.sm2{font-size:14px;font-weight:500;opacity:.85}
-.pend{background:#fff;border-radius:10px;padding:2px 8px;font-size:14px;font-weight:700}
-.chip{display:inline-block;background:var(--ac,var(--g));color:#fff;border-radius:10px;padding:1px 9px;font-size:13px;font-weight:700}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1;padding:12px;border-radius:16px;font-size:16px;font-weight:700;background:#fff;color:var(--m);border:2px solid var(--line)}
-.tabs .t3.on{background:var(--c3);color:#fff;border-color:var(--c3);box-shadow:0 3px 0 #0d7a55}
-.tabs .t8.on{background:var(--c8);color:#fff;border-color:var(--c8);box-shadow:0 3px 0 #2d3a99}
-.empty{text-align:center;padding:26px 12px;color:var(--m)}
-.empty .e{font-size:44px;display:block}
-@media (prefers-reduced-motion:reduce){.bigstar{animation:none}}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(180deg,#137a5a,var(--em2));box-shadow:0 10px 18px -10px #0d5c47;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--em);display:grid;place-items:center;padding:0;flex:none}
+.ib svg{width:18px;height:18px}.ib:active{transform:scale(.94)}
+.ib.dn{color:var(--r);border-color:#f1d4cd;background:#fdf4f2}
+.ib.ok{background:var(--em);border-color:var(--em);color:#fff}
+.ib.gd{color:#a87d12;background:#fff8e6;border-color:#efd9a0}
+.ib.gd.on{background:var(--gold);color:var(--em3);border-color:var(--gold)}
+.acts2{display:flex;gap:6px}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#f8faf9;margin:0 0 10px;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;background:#fff}
+details.card summary{list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .pl{width:30px;height:30px;border-radius:10px;background:var(--gold2);color:var(--em3);display:grid;place-items:center}
+details.card .fm{margin-top:14px}
+.seg{display:flex;background:#e4eae6;border-radius:16px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:12px;font-weight:600;color:var(--mut);font-size:15px}
+.seg .on{background:#fff;box-shadow:0 2px 8px #0e211b22;color:var(--ink)}
+.seg .t3.on{color:var(--c3)}.seg .t8.on{color:var(--c8)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:14px}
+.tile{border:0;border-radius:16px;padding:10px 6px;background:var(--tb);color:var(--tc);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;line-height:1.25;text-align:center}
+.tile .e{font-size:22px}
+.tile em{font-style:normal;font-size:12px;background:#ffffffb0;border-radius:8px;padding:0 8px;margin-top:3px}
+.tile:active{transform:scale(.95)}
+.starc{border-radius:24px;padding:16px;margin-bottom:16px;color:#fff;background:radial-gradient(100% 140% at 0% 0%,#157a6355,transparent 60%),linear-gradient(150deg,var(--em2),var(--em3));border:1px solid #d9b25f77;box-shadow:0 14px 28px -16px #04251d;display:flex;gap:14px;align-items:center}
+.starc .big{width:56px;height:56px;color:var(--gold);flex:none;filter:drop-shadow(0 0 12px #d9b25f99);animation:fl 3.2s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-4px) rotate(6deg)}}
+.starc .lb{font-size:12px;letter-spacing:.4px;color:var(--gold2)}
+.starc .sn{font-size:22px;font-weight:700;line-height:1.25}
+.starc .sub{font-size:12.5px;color:#b9d6cb}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:4px 0 18px}
+.pd{text-align:center;--mc:#aab4af}
+.pd.p1{--mc:#d9b25f}.pd.p3{--mc:#c68a58}
+.pd .crown{width:26px;height:26px;margin:0 auto -2px;color:var(--gold)}
+.pav{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;border:3px solid var(--mc);background:var(--em2)}
+.pd.p1 .pav{width:66px;height:66px;font-size:25px;box-shadow:0 0 0 4px #d9b25f33}
+.pn{font-weight:600;font-size:14px;line-height:1.2;word-break:break-word}
+.pp{font-size:12.5px;color:var(--mut)}
+.bar{margin-top:8px;border-radius:14px 14px 0 0;display:grid;place-items:start center;padding-top:8px;font-weight:700;font-size:20px;color:#fff;background:linear-gradient(180deg,#cfd6d3,#98a39e);height:70px}
+.p1 .bar{height:96px;background:linear-gradient(180deg,#e9c76f,#b88a1e)}
+.p3 .bar{height:54px;background:linear-gradient(180deg,#dba879,#a86a3a)}
+.rk{flex:none;width:34px;height:34px;border-radius:11px;background:#eef3f0;display:grid;place-items:center;font-weight:700;color:var(--mut)}
+.empty{text-align:center;padding:30px 14px;color:var(--mut)}
+.empty .ei{width:54px;height:54px;border-radius:18px;background:#eaf1ed;color:var(--em);display:grid;place-items:center;margin:0 auto 10px}
+.empty .ei svg{width:26px;height:26px}
+.err{color:var(--r);font-size:14px;margin:4px 0}
+nav{position:fixed;left:0;right:0;margin:0 auto;width:calc(100% - 24px);max-width:616px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:4px;background:#ffffffee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 18px 36px -14px #04251d66}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:18px;color:var(--mut);font-size:12px;font-weight:500;transition:background .2s,color .2s}
+nav svg{width:22px;height:22px}
+nav button.on{background:var(--em2);color:#fff}
+nav button.on svg{color:var(--gold)}
+.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(90% 60% at 80% 0%,#157a6366,transparent 60%),linear-gradient(170deg,var(--em2),var(--em3));position:relative}
+.login::before{content:"";position:absolute;inset:0;background-image:var(--pat);pointer-events:none}
+.lgt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 20px 28px;color:#fff;text-align:center;position:relative}
+.lgt .mk{width:64px;height:64px;margin-bottom:14px}
+.lgar{font-family:"Noto Naskh Arabic",serif;font-size:44px;line-height:1.5;color:var(--gold2)}
+.lgen{letter-spacing:6px;font-size:13px;font-weight:600;margin-top:2px;color:#cfe5dc}
+.lgtag{margin-top:10px;color:#9fc2b5;font-size:14px}
+.sheet{position:relative;background:#fff;border-radius:30px 30px 0 0;padding:22px 20px calc(28px + env(safe-area-inset-bottom,0px));width:100%;max-width:640px;margin:0 auto;box-shadow:0 -20px 40px -20px #0008}
+.bism{text-align:center;font-family:"Noto Naskh Arabic",serif;font-size:22px;color:var(--em);line-height:1.8;margin-bottom:6px}
+.sheet h3{margin:4px 0 14px;font-size:19px;text-align:center}
+.alt{text-align:center;color:var(--em);font-weight:600;font-size:14px;margin:14px 0 0;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--em3);color:#fff;padding:11px 18px;border-radius:14px;z-index:50;font-size:14px;box-shadow:0 14px 30px -10px #04251d;border:1px solid #d9b25f55;animation:up .25s both}
+@media (prefers-reduced-motion:reduce){.starc .big{animation:none}.in>*{animation:none}}
 </style></head><body>
-<header><div class="brand"><div class="logo">📖</div><div><b>Ta'leem</b><span class="ar">تعليم القرآن</span></div></div><button id="out" style="display:none" onclick="logout()">പുറത്തുകടക്കുക</button></header>
+<header><div class="brand"><svg class="mk" viewBox="0 0 40 40"><g fill="#d9b25f"><rect x="7" y="7" width="26" height="26" rx="3"/><rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="7" fill="#04251d"/><circle cx="20" cy="20" r="3" fill="#d9b25f"/></svg><div><b>Ta'leem</b><span>تعليم القرآن</span></div></div><button class="hb" id="out" style="display:none" onclick="logout()" aria-label="പുറത്തുകടക്കുക"></button></header>
 <main id="app"></main><nav id="nav"></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -73,31 +126,47 @@ const auth=getAuth(app),db=getFirestore(app);
 const DEF={homework:["ഹോംവർക്ക്",5,"📚"],namaz:["നമസ്കാരം",2,"🕌"],attendance:["ഹാജർ",1,"✅"]};
 let TYPES={...DEF};
 const act=t=>TYPES[t]||["(ഒഴിവാക്കിയത്)",0,"•"];
-let user,isT=false,students=[],logs=[],stars={},tab="home",cls=3,mode="in",err="",unsub=[];
+let user,isT=false,students=[],logs=[],stars={},tab="home",cls=3,mode="in",err="",unsub=[],fresh=true,addOpen=false;
 const $=s=>document.querySelector(s),wk=Date.now()-7*864e5;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={
+ users:S('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.5 2.4 3.5 5.2"/>'),
+ star:S('<path d="M12 3l2.8 5.9 6.2.9-4.5 4.4 1.1 6.3L12 17.5 6.4 20.5l1.1-6.3L3 9.8l6.2-.9z"/>'),
+ target:S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
+ trophy:S('<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/>'),
+ home:S('<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'),
+ out:S('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'),
+ edit:S('<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>'),
+ trash:S('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+ check:S('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+ plus:S('<path d="M12 5v14M5 12h14"/>'),
+ crown:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>`
+};
+const PAL=[["#2f46c8","#e8ecff"],["#0d7a5f","#e0f4ec"],["#a16207","#fdf1d2"],["#a21caf","#f8e6fb"],["#0e7490","#dff3f8"],["#b4411f","#fde8e0"]];
 const tot=(id,weekly)=>logs.filter(l=>l.sid==id&&l.ok&&(!weekly||l.t>wk)).reduce((a,l)=>a+l.pts,0);
 const rank=(c,weekly)=>students.filter(s=>s.class==c).map(s=>({...s,p:tot(s.id,weekly)})).sort((a,b)=>b.p-a.p);
-const av=n=>`<span class=av>${esc(Array.from(n||"?")[0])}</span>`;
-const medal=i=>i<3?["🥇","🥈","🥉"][i]:i+1;
-const empty=(e,t)=>`<div class="card plain empty"><span class=e>${e}</span>${t}</div>`;
+const ini=n=>esc(Array.from(n||"?")[0]);
+const av=n=>`<span class=av>${ini(n)}</span>`;
+const empty=(ic,t)=>`<div class="card empty"><div class=ei>${ic}</div>${t}</div>`;
+const toast=t=>{const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)};
 window.logout=()=>{unsub.forEach(u=>u());unsub=[];signOut(auth)};
-window.go=t=>{tab=t;render()};window.setCls=c=>{cls=c;render()};window.setMode=m=>{mode=m;err="";render()};
+window.go=t=>{tab=t;fresh=true;render();scrollTo(0,0)};window.setCls=c=>{cls=c;render()};window.setMode=m=>{mode=m;err="";render()};
 window.login=async()=>{const e=$("#em").value.trim(),p=$("#pw").value;try{mode=="in"?await signInWithEmailAndPassword(auth,e,p):await createUserWithEmailAndPassword(auth,e,p)}catch(x){err="പ്രവേശിക്കാൻ കഴിഞ്ഞില്ല: ഇമെയിൽ/പാസ്‌വേഡ് പരിശോധിക്കുക (പാസ്‌വേഡ് 6+ അക്ഷരം)";render()}};
 window.claim=async()=>{await setDoc(doc(db,"settings","teacher"),{uid:user.uid,email:user.email});isT=true;render()};
-window.addStudent=async()=>{const n=$("#sn").value.trim();if(!n)return;await addDoc(collection(db,"students"),{name:n,class:+$("#sc").value,parent:$("#sp").value.trim().toLowerCase(),points:0});$("#sn").value="";$("#sp").value=""};
+window.addStudent=async()=>{const n=$("#sn").value.trim();if(!n)return;await addDoc(collection(db,"students"),{name:n,class:+$("#sc").value,parent:$("#sp").value.trim().toLowerCase(),points:0});$("#sn").value="";$("#sp").value="";toast("കുട്ടിയെ ചേർത്തു")};
 window.delStudent=async id=>{if(confirm("ഈ കുട്ടിയെ ഒഴിവാക്കണോ?"))await deleteDoc(doc(db,"students",id))};
 window.editParent=async id=>{const s=students.find(x=>x.id==id),v=prompt("രക്ഷിതാവിന്റെ ഇമെയിൽ",s.parent||"");if(v!==null)await updateDoc(doc(db,"students",id),{parent:v.trim().toLowerCase()})};
 window.addLog=async(sid,type)=>{let pts=TYPES[type][1];if(isT){const v=prompt(TYPES[type][0]+" - പോയിന്റ്",pts);if(v===null)return;pts=+v||0}
- await addDoc(collection(db,"logs"),{sid,type,pts,t:Date.now(),by:isT?"t":"p",ok:isT})};
+ await addDoc(collection(db,"logs"),{sid,type,pts,t:Date.now(),by:isT?"t":"p",ok:isT});toast(isT?"പോയിന്റ് ചേർത്തു":"അധ്യാപകന്റെ അനുമതിക്ക് അയച്ചു")};
 window.approve=id=>updateDoc(doc(db,"logs",id),{ok:true});
 window.editLog=async id=>{const l=logs.find(x=>x.id==id),v=prompt("പോയിന്റ് തിരുത്തുക (0 = ഒഴിവാക്കുക)",l.pts);if(v===null)return;+v?updateDoc(doc(db,"logs",id),{pts:+v}):deleteDoc(doc(db,"logs",id))};
 const alist=()=>Object.keys(TYPES).map(id=>({id,name:TYPES[id][0],pts:TYPES[id][1],icon:TYPES[id][2]}));
 const saveActs=l=>setDoc(doc(db,"settings","activities"),{list:l});
-window.addAct=async()=>{const n=$("#an").value.trim();if(!n)return;await saveActs([...alist(),{id:"a"+Date.now(),name:n,icon:$("#ai").value,pts:+$("#ap").value||1}])};
+window.addAct=async()=>{const n=$("#an").value.trim();if(!n)return;await saveActs([...alist(),{id:"a"+Date.now(),name:n,icon:$("#ai").value,pts:+$("#ap").value||1}]);toast("ആക്ടിവിറ്റി ചേർത്തു")};
 window.editAct=async id=>{const a=TYPES[id],n=prompt("പേര്",a[0]);if(n===null)return;const p=prompt("പോയിന്റ്",a[1]);if(p===null)return;await saveActs(alist().map(x=>x.id==id?{...x,name:n.trim()||x.name,pts:+p||x.pts}:x))};
 window.delAct=async id=>{if(alist().length<2){alert("ഒരു ആക്ടിവിറ്റിയെങ്കിലും വേണം");return}if(confirm("ഈ ആക്ടിവിറ്റി ഒഴിവാക്കണോ? പഴയ പോയിന്റുകൾ നിലനിൽക്കും."))await saveActs(alist().filter(x=>x.id!=id))};
-window.setStar=(c,sid)=>setDoc(doc(db,"settings","star"+c),{sid,t:Date.now()});
+window.setStar=(c,sid)=>{setDoc(doc(db,"settings","star"+c),{sid,t:Date.now()});toast("ഈ ആഴ്ചയിലെ താരം തിരഞ്ഞെടുത്തു")};
 function start(){
  unsub.push(onSnapshot(collection(db,"students"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
  unsub.push(onSnapshot(collection(db,"logs"),s=>{logs=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
@@ -106,24 +175,30 @@ function start(){
 }
 onAuthStateChanged(auth,async u=>{user=u;$("#out").style.display=u?"":"none";if(!u){render();return}
  try{const t=await getDoc(doc(db,"settings","teacher"));isT=t.exists()&&t.data().uid==u.uid;window.noTeacher=!t.exists()}catch(e){}
- tab=isT?"students":"home";start();render()});
+ tab=isT?"students":"home";fresh=true;start();render()});
+const today=()=>new Date().toLocaleDateString("ml-IN",{weekday:"long",day:"numeric",month:"long"});
+const hero=(title,stats)=>`<div class=hero><div class=sal>السلام عليكم</div><h2>${title}</h2><div class=dt>${today()}</div><div class=stats>${stats.map(s=>`<div class="stat ${s[2]||""}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>`;
 function starBox(c){const sp=stars[c],r=rank(c,true),auto=r[0]&&r[0].p>0?r[0]:null;const s=sp?students.find(x=>x.id==sp.sid):auto;
- return `<div class="star"><div class=bigstar>⭐</div><div><div class=sm2>${c}-ാം ക്ലാസ് · ഈ ആഴ്ചയിലെ താരം</div><div class=sname>${s?esc(s.name):"ഇതുവരെ ആരുമില്ല"}</div>${s&&!sp?"<div class=sm2>ഏറ്റവും കൂടുതൽ പോയിന്റ്</div>":""}</div></div>`}
-function rankList(c){return rank(c).map((s,i)=>`<div class="card row c${c}"><span class=who><span class=rk>${medal(i)}</span><span class=nm>${esc(s.name)}</span></span><span class=pts>${s.p} <small>പോയിന്റ്</small></span></div>`).join("")||empty("🌱","കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല")}
-const clsTabs=()=>`<div class="tabs"><button class="t3 ${cls==3?"on":""}" onclick="setCls(3)">3-ാം ക്ലാസ്</button><button class="t8 ${cls==8?"on":""}" onclick="setCls(8)">8-ാം ക്ലാസ്</button></div>`;
-const navBtn=(k,i,l)=>`<button class="${tab==k?"on":""}" onclick="go('${k}')"><i>${i}</i>${l}</button>`;
-function render(){const A=$("#app"),N=$("#nav");
- if(!user){N.innerHTML="";A.innerHTML=`<div class=bism>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="card plain"><h3 style="margin-top:0">${mode=="in"?"👋 ലോഗിൻ":"👨‍👩‍👧 രക്ഷിതാവ് രജിസ്റ്റർ"}</h3><input id=em type=email placeholder="ഇമെയിൽ"><input id=pw type=password placeholder="പാസ്‌വേഡ്"><button class=p onclick="login()">${mode=="in"?"പ്രവേശിക്കുക":"അക്കൗണ്ട് ഉണ്ടാക്കുക"}</button><p class=err>${err}</p><p class=sm style="text-align:center;margin-bottom:0" onclick="setMode('${mode=="in"?"up":"in"}')"><u>${mode=="in"?"രക്ഷിതാവാണോ? പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക":"ലോഗിനിലേക്ക് മടങ്ങുക"}</u></p></div>`;return}
- if(window.noTeacher&&!isT){A.innerHTML=`<div class="card plain"><b>അധ്യാപകനായി ഉറപ്പിക്കണോ?</b><p class=sm>അധ്യാപകനാണെങ്കിൽ മാത്രം അമർത്തുക. ഇത് ഒരിക്കൽ മാത്രം.</p><button class=p onclick="claim()">ഞാൻ അധ്യാപകനാണ്</button></div>`;N.innerHTML="";return}
- if(isT){N.innerHTML=navBtn("students","🧒","കുട്ടികൾ")+navBtn("points","⭐","പോയിന്റ്")+navBtn("acts","🎯","ആക്ടിവിറ്റി")+navBtn("rank","🏆","റാങ്ക്");
-  if(tab=="students")A.innerHTML=`<div class="card plain"><b>➕ പുതിയ കുട്ടി</b><input id=sn placeholder="പേര്"><select id=sc><option value=3>3-ാം ക്ലാസ്<option value=8>8-ാം ക്ലാസ്</select><input id=sp type=email placeholder="രക്ഷിതാവിന്റെ ഇമെയിൽ"><button class=p onclick="addStudent()">ചേർക്കുക</button></div>`+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card row c${s.class}"><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>${esc(s.parent||"രക്ഷിതാവ് ഇല്ല")}</span></span></span><span style="white-space:nowrap"><button class=s onclick="editParent('${s.id}')">✎</button> <button class="s d" onclick="delStudent('${s.id}')">✕</button></span></div>`).join("")||empty("🌱","ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"));
-  if(tab=="points"){const pend=logs.filter(l=>!l.ok);A.innerHTML=(pend.length?`<h3 style="margin-top:0">⏳ അനുമതി കാത്തിരിക്കുന്നവ</h3>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid);return `<div class="card pendc row"><span>${esc(s?s.name:"?")} - ${act(l.type)[2]} ${act(l.type)[0]} <span class=pend>${l.pts}</span></span><span style="white-space:nowrap"><button class=s onclick="approve('${l.id}')">✓</button> <button class="s d" onclick="editLog('${l.id}')">✎</button></span></div>`}).join(""):"")+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span class=nm>${esc(s.name)}</span></span><span class=pts>${tot(s.id)} <small>⭐</small></span></div><div class=acts>${Object.keys(TYPES).map(k=>`<button class="a-${k}" onclick="addLog('${s.id}','${k}')"><span class=e>${TYPES[k][2]}</span>${TYPES[k][0]}</button>`).join("")}</div></div>`).join("")||empty("🌱","ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))}
-  if(tab=="acts")A.innerHTML=`<div class="card plain"><b>➕ പുതിയ ആക്ടിവിറ്റി</b><input id=an placeholder="പേര് (ഉദാ: ഖുർആൻ പാരായണം)"><select id=ai>${["📖","📚","🕌","✅","🌙","🤲","✏️","🎨","🧹","🏃","🎤","🏆","⭐"].map(e=>`<option>${e}`).join("")}</select><input id=ap type=number inputmode=numeric placeholder="പോയിന്റ് (ഉദാ: 3)"><button class=p onclick="addAct()">ചേർക്കുക</button></div><h3>ഇപ്പോഴുള്ള ആക്ടിവിറ്റികൾ</h3>`+Object.keys(TYPES).map(k=>`<div class="card plain row"><span class=who><span class=rk>${TYPES[k][2]}</span><span><span class=nm>${esc(TYPES[k][0])}</span><br><span class=sm>${TYPES[k][1]} പോയിന്റ്</span></span></span><span style="white-space:nowrap"><button class=s onclick="editAct('${k}')">✎</button> <button class="s d" onclick="delAct('${k}')">✕</button></span></div>`).join("");
-  if(tab=="rank")A.innerHTML=clsTabs()+starBox(cls)+`<div class=sm style="margin-bottom:10px">താരത്തെ തിരഞ്ഞെടുക്കാൻ കുട്ടിയുടെ പേരിന് അടുത്തുള്ള ⭐ അമർത്തുക</div>`+(rank(cls).map((s,i)=>`<div class="card row c${cls}"><span class=who><span class=rk>${medal(i)}</span><span class=nm>${esc(s.name)}</span> <button class=s onclick="setStar(${cls},'${s.id}')">⭐</button></span><span class=pts>${s.p}</span></div>`).join("")||empty("🌱","കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല"));
- }else{N.innerHTML=navBtn("home","🏠","എന്റെ കുട്ടികൾ")+navBtn("rank","🏆","റാങ്ക്");
+ return `<div class=starc><div class=big>${I.star.replace('stroke-width="1.8"','stroke-width="1.4" fill="currentColor" fill-opacity=".18"')}</div><div><div class=lb>ഈ ആഴ്ചയിലെ താരം · ${c}-ാം ക്ലാസ്</div><div class=sn>${s?esc(s.name):"ഇതുവരെ ആരുമില്ല"}</div>${s&&!sp?"<div class=sub>ഏറ്റവും കൂടുതൽ പോയിന്റ് നേടിയ കുട്ടി</div>":""}</div></div>`}
+const podium=r=>{if(!r.length)return"";return `<div class=podium>${[1,0,2].filter(i=>r[i]).map(i=>{const s=r[i];return `<div class="pd p${i+1}">${i==0?`<div class=crown>${I.crown}</div>`:""}<div class=pav>${ini(s.name)}</div><div class=pn>${esc(s.name)}</div><div class=pp>${s.p} പോയിന്റ്</div><div class=bar>${i+1}</div></div>`}).join("")}</div>`};
+const rl=(r,from,t)=>r.slice(from).map((s,j)=>{const i=j+from,sel=stars[cls]&&stars[cls].sid==s.id;return `<div class="card row c${cls}"><span class=who><span class=rk>${i+1}</span><span class=nm>${esc(s.name)}</span></span><span class=acts2><span class=pts><b>${s.p}</b></span>${t?`<button class="ib gd ${sel?"on":""}" onclick="setStar(${cls},'${s.id}')" aria-label="താരം">${I.star}</button>`:""}</span></div>`}).join("");
+const clsTabs=()=>`<div class=seg><button class="t3 ${cls==3?"on":""}" onclick="setCls(3)">3-ാം ക്ലാസ്</button><button class="t8 ${cls==8?"on":""}" onclick="setCls(8)">8-ാം ക്ലാസ്</button></div>`;
+const navBtn=(k,i,l)=>`<button class="${tab==k?"on":""}" onclick="go('${k}')">${I[i]}${l}</button>`;
+const tiles=sid=>Object.keys(TYPES).map((k,i)=>{const p=PAL[i%PAL.length];return `<button class=tile style="--tc:${p[0]};--tb:${p[1]}" onclick="addLog('${sid}','${k}')"><span class=e>${TYPES[k][2]}</span>${esc(TYPES[k][0])}<em>+${TYPES[k][1]}</em></button>`}).join("");
+function render(){const A=$("#app"),N=$("#nav");document.body.classList.toggle("auth",!user);$("#out").innerHTML=I.out;A.className=fresh?"in":"";fresh=false;
+ if(!user){N.innerHTML="";A.innerHTML=`<div class=login><div class=lgt><svg class=mk viewBox="0 0 40 40"><g fill="#d9b25f"><rect x="7" y="7" width="26" height="26" rx="3"/><rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="7" fill="#04251d"/><circle cx="20" cy="20" r="3" fill="#d9b25f"/></svg><div class=lgar>تعليم القرآن</div><div class=lgen>TA'LEEM</div><div class=lgtag>കുട്ടികളുടെ പഠന പുരോഗതി ഒരിടത്ത്</div></div><div class=sheet><div class=bism>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h3>${mode=="in"?"സ്വാഗതം":"രക്ഷിതാവ് രജിസ്ട്രേഷൻ"}</h3><input id=em type=email placeholder="ഇമെയിൽ" autocomplete=email><input id=pw type=password placeholder="പാസ്‌വേഡ്" autocomplete=current-password><button class=btn onclick="login()">${mode=="in"?"പ്രവേശിക്കുക":"അക്കൗണ്ട് ഉണ്ടാക്കുക"}</button><p class=err>${err}</p><p class=alt onclick="setMode('${mode=="in"?"up":"in"}')">${mode=="in"?"രക്ഷിതാവാണോ? പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക":"ലോഗിനിലേക്ക് മടങ്ങുക"}</p></div></div>`;return}
+ if(window.noTeacher&&!isT){A.innerHTML=`<div class="card"><b>അധ്യാപകനായി ഉറപ്പിക്കണോ?</b><p class=sm>അധ്യാപകനാണെങ്കിൽ മാത്രം അമർത്തുക. ഇത് ഒരിക്കൽ മാത്രം.</p><button class=btn onclick="claim()">ഞാൻ അധ്യാപകനാണ്</button></div>`;N.innerHTML="";return}
+ if(isT){N.innerHTML=navBtn("students","users","കുട്ടികൾ")+navBtn("points","star","പോയിന്റ്")+navBtn("acts","target","ആക്ടിവിറ്റി")+navBtn("rank","trophy","റാങ്ക്");
+  if(tab=="students"){const pend=logs.filter(l=>!l.ok).length,wt=logs.filter(l=>l.ok&&l.t>wk).reduce((a,l)=>a+l.pts,0);
+   A.innerHTML=hero("അധ്യാപക ഡാഷ്ബോർഡ്",[[students.length,"കുട്ടികൾ"],[wt,"ഈ ആഴ്ച പോയിന്റ്"],[pend,"അനുമതി കാത്തത്","g"]])+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card row c${s.class}"><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>${esc(s.parent||"രക്ഷിതാവ് ഇല്ല")}</span></span></span><span class=acts2><button class=ib onclick="editParent('${s.id}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delStudent('${s.id}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></span></div>`).join("")||empty(I.users,"ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))+`<details class=card ${addOpen?"open":""} ontoggle="addOpen=this.open"><summary><span class=pl>${I.plus}</span>പുതിയ കുട്ടിയെ ചേർക്കുക</summary><div class=fm><input id=sn placeholder="പേര്"><select id=sc><option value=3>3-ാം ക്ലാസ്<option value=8>8-ാം ക്ലാസ്</select><input id=sp type=email placeholder="രക്ഷിതാവിന്റെ ഇമെയിൽ"><button class=btn onclick="addStudent()">ചേർക്കുക</button></div></details>`}
+  if(tab=="points"){const pend=logs.filter(l=>!l.ok);A.innerHTML=(pend.length?`<div class=sec style="margin-top:0">അനുമതി കാത്തിരിക്കുന്നവ</div>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid),a=act(l.type);return `<div class="card pend row"><span class=who><span class=rk style="background:#fbefc9">${a[2]}</span><span><span class=nm>${esc(s?s.name:"?")}</span><br><span class=sm>${esc(a[0])} · +${l.pts}</span></span></span><span class=acts2><button class="ib ok" onclick="approve('${l.id}')" aria-label="അംഗീകരിക്കുക">${I.check}</button><button class=ib onclick="editLog('${l.id}')" aria-label="തിരുത്തുക">${I.edit}</button></span></div>`}).join(""):"")+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>ഈ ആഴ്ച +${tot(s.id,1)}</span></span></span><span class=pts><b>${tot(s.id)}</b><small>പോയിന്റ്</small></span></div><div class=tiles>${tiles(s.id)}</div></div>`).join("")||empty(I.users,"ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))}
+  if(tab=="acts")A.innerHTML=`<div class="card"><b>പുതിയ ആക്ടിവിറ്റി</b><div style="height:10px"></div><input id=an placeholder="പേര് (ഉദാ: ഖുർആൻ പാരായണം)"><select id=ai>${["📖","📚","🕌","✅","🌙","🤲","✏️","🎨","🧹","🏃","🎤","🏆","⭐"].map(e=>`<option>${e}`).join("")}</select><input id=ap type=number inputmode=numeric placeholder="പോയിന്റ് (ഉദാ: 3)"><button class=btn onclick="addAct()">ചേർക്കുക</button></div><div class=sec>ഇപ്പോഴുള്ള ആക്ടിവിറ്റികൾ</div>`+Object.keys(TYPES).map((k,i)=>`<div class="card row"><span class=who><span class=rk style="background:${PAL[i%PAL.length][1]};font-size:20px">${TYPES[k][2]}</span><span><span class=nm>${esc(TYPES[k][0])}</span><br><span class=sm>${TYPES[k][1]} പോയിന്റ്</span></span></span><span class=acts2><button class=ib onclick="editAct('${k}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delAct('${k}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></span></div>`).join("");
+  if(tab=="rank"){const r=rank(cls);A.innerHTML=clsTabs()+starBox(cls)+podium(r)+(r.length?`<div class=sec>താരമാക്കാൻ ⭐ അമർത്തുക</div>`:"")+(rl(r,0,true)||empty(I.trophy,"കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല"))}
+ }else{N.innerHTML=navBtn("home","home","എന്റെ കുട്ടികൾ")+navBtn("rank","trophy","റാങ്ക്");
   const mine=students.filter(s=>(s.parent||"")==user.email.toLowerCase());
-  if(tab=="home")A.innerHTML=mine.length?mine.map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=chip>${s.class}-ാം ക്ലാസ്</span> <span class=sm>ഈ ആഴ്ച ${tot(s.id,1)}</span></span></span><span class=pts>${tot(s.id)} <small>⭐</small></span></div><div class=acts>${Object.keys(TYPES).map(k=>`<button class="a-${k}" onclick="addLog('${s.id}','${k}');alert('അധ്യാപകന്റെ അനുമതിക്ക് അയച്ചു')"><span class=e>${TYPES[k][2]}</span>+ ${TYPES[k][0]}</button>`).join("")}</div></div>`).join(""):`<div class="card plain empty"><span class=e>👀</span>നിങ്ങളുടെ ഇമെയിലിൽ കുട്ടികളെ ചേർത്തിട്ടില്ല. അധ്യാപകനോട് പറയുക.<br><span class=sm>${esc(user.email)}</span></div>`;
-  if(tab=="rank"){const c=mine[0]?mine[0].class:cls;A.innerHTML=clsTabs()+starBox(cls)+rankList(cls)}
+  if(tab=="home"){const wt=mine.reduce((a,s)=>a+tot(s.id,1),0);
+   A.innerHTML=hero(esc(user.email.split("@")[0]),[[mine.length,"കുട്ടികൾ"],[wt,"ഈ ആഴ്ച പോയിന്റ്","g"],[mine.reduce((a,s)=>a+tot(s.id),0),"ആകെ പോയിന്റ്"]])+(mine.length?mine.map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=chip>${s.class}-ാം ക്ലാസ്</span></span></span><span class=pts><b>${tot(s.id)}</b><small>പോയിന്റ്</small></span></div><div class=sec style="margin:14px 2px 0">ഇന്ന് ചെയ്തത് അറിയിക്കുക</div><div class=tiles style="margin-top:8px">${tiles(s.id)}</div></div>`).join(""):empty(I.users,`നിങ്ങളുടെ ഇമെയിലിൽ കുട്ടികളെ ചേർത്തിട്ടില്ല. അധ്യാപകനോട് പറയുക.<br><span class=sm>${esc(user.email)}</span>`))}
+  if(tab=="rank"){const r=rank(cls);A.innerHTML=clsTabs()+starBox(cls)+podium(r)+(rl(r,3,false)||(r.length?"":empty(I.trophy,"കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല")))}
  }}
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
