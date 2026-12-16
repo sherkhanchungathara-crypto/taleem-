@@ -10,12 +10,12 @@
 :root{--em:#0d5c47;--em2:#06352a;--em3:#04251d;--gold:#d9b25f;--gold2:#f1dfae;--bg:#f2f5f3;--ink:#0e211b;--mut:#66786f;--line:#e2e9e5;--c3:#0e9f7e;--c8:#4a55c9;--r:#b3402a;
 --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 6l5.5 11.2L46 15l-2.2 12.3L56 28l-12.2.7L46 41l-12.5-2.2L28 50l-5.5-11.2L10 41l2.2-12.3L0 28l12.2-.7L10 15l12.5 2.2z' fill='none' stroke='%23d9b25f' stroke-opacity='.15'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Anek Malayalam","Noto Sans Malayalam",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.45;padding-bottom:100px}
+body{margin:0;font-family:"Anek Malayalam","Noto Sans Malayalam",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.45;padding-bottom:104px}
 body.auth{background:var(--em3);padding-bottom:0}
 body.auth header,body.auth nav{display:none}
 body.auth main{max-width:none;padding:0}
 svg{display:block}
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--em3);background-image:var(--pat);color:#fff;border-bottom:1px solid #ffffff14}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--em3);background-image:var(--pat);color:#fff;border-bottom:1px solid #ffffff14;box-shadow:0 4px 20px -8px #04251d88}
 .brand{display:flex;align-items:center;gap:10px}
 .brand .mk{width:36px;height:36px}
 .brand b{font-size:18px;letter-spacing:.3px;display:block;line-height:1.1}
@@ -23,20 +23,20 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-
 .hb{width:40px;height:40px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;display:grid;place-items:center;padding:0}
 .hb svg{width:19px;height:19px}
 main{padding:16px 14px;max-width:640px;margin:auto}
-.in>*{animation:up .38s both}.in>*:nth-child(2){animation-delay:.04s}.in>*:nth-child(3){animation-delay:.08s}.in>*:nth-child(4){animation-delay:.12s}.in>*:nth-child(n+5){animation-delay:.16s}
+.in>*{animation:up .36s both}.in>*:nth-child(2){animation-delay:.04s}.in>*:nth-child(3){animation-delay:.08s}.in>*:nth-child(4){animation-delay:.12s}.in>*:nth-child(n+5){animation-delay:.15s}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
-.hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin-bottom:18px;color:#fff;background:radial-gradient(120% 150% at 100% 0%,#157a63 0%,transparent 58%),linear-gradient(160deg,var(--em2),var(--em3));box-shadow:0 16px 32px -16px #04251dcc}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin-bottom:16px;color:#fff;background:radial-gradient(120% 150% at 100% 0%,#157a63 0%,transparent 58%),linear-gradient(160deg,var(--em2),var(--em3));box-shadow:0 16px 32px -16px #04251dcc;border:1px solid #d9b25f33}
 .hero::after{content:"";position:absolute;inset:0;background-image:var(--pat);opacity:.9;pointer-events:none}
 .hero>*{position:relative;z-index:1}
 .sal{font-family:"Noto Naskh Arabic",serif;font-size:26px;color:var(--gold2);line-height:1.6}
 .hero h2{margin:0;font-size:21px;font-weight:600}
 .hero .dt{font-size:13px;color:#b9d6cb;margin:2px 0 16px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#ffffff14;border:1px solid #ffffff22;border-radius:16px;padding:11px 6px;text-align:center}
+.stat{background:#ffffff14;border:1px solid #ffffff22;border-radius:16px;padding:11px 6px;text-align:center;backdrop-filter:blur(6px)}
 .stat b{display:block;font-size:23px;font-weight:700;line-height:1.15}
 .stat span{font-size:12px;color:#cfe5dc}
 .stat.g b{color:var(--gold)}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px #0e211b0a,0 10px 22px -14px #0e211b33}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 4px #0e211b08,0 12px 24px -16px #0e211b2e}
 .card.c3{--ac:var(--c3)}.card.c8{--ac:var(--c8)}
 .card.pend{border-color:#ecd9a4;background:linear-gradient(180deg,#fffaf0,#fff)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -48,7 +48,7 @@ main{padding:16px 14px;max-width:640px;margin:auto}
 .pts b{font-size:26px;font-weight:700;color:var(--em)}
 .pts small{display:block;font-size:11.5px;color:var(--mut)}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:0 10px;border-radius:99px;background:var(--ac,var(--em));color:#fff}
-.sec{margin:22px 2px 10px;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--mut)}
+.sec{margin:20px 2px 10px;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--mut)}
 button{font-family:inherit;cursor:pointer}
 .btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(180deg,#137a5a,var(--em2));box-shadow:0 10px 18px -10px #0d5c47;transition:transform .12s}
 .btn:active{transform:scale(.98)}
@@ -58,26 +58,32 @@ button{font-family:inherit;cursor:pointer}
 .ib.ok{background:var(--em);border-color:var(--em);color:#fff}
 .ib.gd{color:#a87d12;background:#fff8e6;border-color:#efd9a0}
 .ib.gd.on{background:var(--gold);color:var(--em3);border-color:var(--gold)}
-.acts2{display:flex;gap:6px}
+.acts2{display:flex;gap:6px;align-items:center}
 input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#f8faf9;margin:0 0 10px;color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;background:#fff}
 details.card summary{list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary .pl{width:30px;height:30px;border-radius:10px;background:var(--gold2);color:var(--em3);display:grid;place-items:center}
 details.card .fm{margin-top:14px}
-.seg{display:flex;background:#e4eae6;border-radius:16px;padding:4px;margin-bottom:14px}
-.seg button{flex:1;border:0;background:none;padding:10px;border-radius:12px;font-weight:600;color:var(--mut);font-size:15px}
+.seg{display:flex;background:#e4eae6;border-radius:16px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:12px;font-weight:600;color:var(--mut);font-size:15px;transition:all .18s}
 .seg .on{background:#fff;box-shadow:0 2px 8px #0e211b22;color:var(--ink)}
 .seg .t3.on{color:var(--c3)}.seg .t8.on{color:var(--c8)}
+.search-box{position:relative;margin-bottom:12px}
+.search-box input{margin-bottom:0;padding-left:40px;background:#fff;border-color:#d8e2dc;box-shadow:0 4px 14px -10px #0e211b44}
+.search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none;display:flex}
+.search-ico svg{width:18px;height:18px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:14px}
-.tile{border:0;border-radius:16px;padding:10px 6px;background:var(--tb);color:var(--tc);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;line-height:1.25;text-align:center}
+.tile{border:0;border-radius:16px;padding:10px 6px;background:var(--tb);color:var(--tc);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;line-height:1.25;text-align:center;transition:transform .12s}
 .tile .e{font-size:22px}
-.tile em{font-style:normal;font-size:12px;background:#ffffffb0;border-radius:8px;padding:0 8px;margin-top:3px}
+.tile em{font-style:normal;font-size:12px;background:#ffffffc4;border-radius:8px;padding:0 8px;margin-top:3px;font-weight:700}
 .tile:active{transform:scale(.95)}
-.starc{border-radius:24px;padding:16px;margin-bottom:16px;color:#fff;background:radial-gradient(100% 140% at 0% 0%,#157a6355,transparent 60%),linear-gradient(150deg,var(--em2),var(--em3));border:1px solid #d9b25f77;box-shadow:0 14px 28px -16px #04251d;display:flex;gap:14px;align-items:center}
+.starc{position:relative;overflow:hidden;border-radius:24px;padding:16px;margin-bottom:16px;color:#fff;background:radial-gradient(100% 140% at 0% 0%,#157a6366,transparent 60%),linear-gradient(150deg,var(--em2),var(--em3));border:1px solid #d9b25f88;box-shadow:0 16px 32px -16px #04251d;display:flex;gap:14px;align-items:center}
+.starc::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff1c 50%,transparent 80%);transform:translateX(-100%);animation:shimmer 5s infinite;pointer-events:none}
+@keyframes shimmer{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .starc .big{width:56px;height:56px;color:var(--gold);flex:none;filter:drop-shadow(0 0 12px #d9b25f99);animation:fl 3.2s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-4px) rotate(6deg)}}
-.starc .lb{font-size:12px;letter-spacing:.4px;color:var(--gold2)}
+.starc .lb{font-size:12px;letter-spacing:.4px;color:var(--gold2);font-weight:600}
 .starc .sn{font-size:22px;font-weight:700;line-height:1.25}
 .starc .sub{font-size:12.5px;color:#b9d6cb}
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:4px 0 18px}
@@ -112,22 +118,57 @@ nav button.on svg{color:var(--gold)}
 .bism{text-align:center;font-family:"Noto Naskh Arabic",serif;font-size:22px;color:var(--em);line-height:1.8;margin-bottom:6px}
 .sheet h3{margin:4px 0 14px;font-size:19px;text-align:center}
 .alt{text-align:center;color:var(--em);font-weight:600;font-size:14px;margin:14px 0 0;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--em3);color:#fff;padding:11px 18px;border-radius:14px;z-index:50;font-size:14px;box-shadow:0 14px 30px -10px #04251d;border:1px solid #d9b25f55;animation:up .25s both}
-@media (prefers-reduced-motion:reduce){.starc .big{animation:none}.in>*{animation:none}}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--em3);color:#fff;padding:11px 18px;border-radius:14px;z-index:50;font-size:14px;box-shadow:0 14px 30px -10px #04251d;border:1px solid #d9b25f55;animation:up .25s both;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.toast button{border:0;background:none;color:var(--gold);font:inherit;font-weight:700;padding:0}
+.sph{position:relative;width:78px;height:78px;flex:none}
+.sph img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 4px #d9b25f33,0 10px 22px -8px #000a}
+.sph .sb{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--em3);display:grid;place-items:center}
+.sph .sb svg{width:15px;height:15px;fill:currentColor}
+.sctl{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.gh{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:10px;padding:5px 10px;font:inherit;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.gh svg{width:15px;height:15px}
+.hbtn{width:100%;margin-top:12px;border:0;border-top:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:6px;padding:10px 0 0}
+.hbtn svg{width:15px;height:15px}
+.hl{margin-top:8px}
+.hr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.hr .hi{font-size:20px;width:30px;text-align:center}
+.hr .ht{flex:1;min-width:0;line-height:1.3;font-size:14px}
+.hr .ht .sm{display:block}
+.hr .hp{color:var(--em);font-size:16px}
+.hr .ib{width:34px;height:34px}
+.seg.sm button{padding:8px;font-size:14px}
+.seg.sm{margin-top:-2px}
+.hp.neg{color:var(--r)}
+.attsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.attsum div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.attsum b{display:block;font-size:24px;color:var(--em);line-height:1.2}
+.attsum span{font-size:12.5px;color:var(--mut)}
+.attsum .ab b{color:var(--r)}
+.attrow{cursor:pointer;transition:background .15s,border-color .15s}
+.attrow.absent{background:#fdf1ee;border-color:#f1cfc7}
+.att-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.att-pct{font-size:11.5px;font-weight:700;color:var(--em);background:#e3f3ec;padding:1px 8px;border-radius:99px}
+.attrow.absent .att-pct{background:#fde2dc;color:var(--r)}
+.sw{padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;background:#e3f3ec;color:var(--em);white-space:nowrap}
+.sw.on{background:var(--r);color:#fff}
+.badge-m{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,#f6e3a8,#d9b25f);color:var(--em3);vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.starc .big,.starc::before{animation:none}.in>*{animation:none}}
 </style></head><body>
 <header><div class="brand"><svg class="mk" viewBox="0 0 40 40"><g fill="#d9b25f"><rect x="7" y="7" width="26" height="26" rx="3"/><rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="7" fill="#04251d"/><circle cx="20" cy="20" r="3" fill="#d9b25f"/></svg><div><b>Ta'leem</b><span>تعليم القرآن</span></div></div><button class="hb" id="out" style="display:none" onclick="logout()" aria-label="പുറത്തുകടക്കുക"></button></header>
-<main id="app"></main><nav id="nav"></nav>
+<main id="app"></main><nav id="nav"></nav><input type="file" id="ph" accept="image/*" hidden onchange="uploadPhoto(this)">
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBi56zif3URH1416Y60fqu645UGIglF7s4",authDomain:"tha-leemul-quran.firebaseapp.com",projectId:"tha-leemul-quran",storageBucket:"tha-leemul-quran.firebasestorage.app",messagingSenderId:"905746192715",appId:"1:905746192715:web:a6fc26f954dd6337f3f0ce"});
 const auth=getAuth(app),db=getFirestore(app);
-const DEF={homework:["ഹോംവർക്ക്",5,"📚"],namaz:["നമസ്കാരം",2,"🕌"],attendance:["ഹാജർ",1,"✅"]};
+const DEF={homework:["ഹോംവർക്ക്",5,"📚"],namaz:["നമസ്കാരം",2,"🕌"],attendance:["ഹാജർ",1,"✅"],late:["ലേറ്റ് ആയി വന്നവർ",-1,"⏰"]};
 let TYPES={...DEF};
 const act=t=>TYPES[t]||["(ഒഴിവാക്കിയത്)",0,"•"];
-let user,isT=false,students=[],logs=[],stars={},tab="home",cls=3,mode="in",err="",unsub=[],fresh=true,addOpen=false;
-const $=s=>document.querySelector(s),wk=Date.now()-7*864e5;
+let user,isT=false,students=[],logs=[],stars={},tab="home",cls=3,mode="in",err="",unsub=[],fresh=true,addOpen=false,hist=null,photoCls=3,per="w",adate="",attend=[],q="";
+const $=s=>document.querySelector(s);
+const wkS=()=>Date.now()-7*864e5,moS=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).getTime()},since=p=>p=="w"?wkS():p=="m"?moS():0;
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");adate=dstr(new Date());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I={
@@ -141,64 +182,97 @@ const I={
  trash:S('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
  check:S('<path d="M5 12.5l4.5 4.5L19 7"/>'),
  plus:S('<path d="M12 5v14M5 12h14"/>'),
+ cam:S('<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+ clock:S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ cal:S('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+ search:S('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
  crown:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>`
 };
 const PAL=[["#2f46c8","#e8ecff"],["#0d7a5f","#e0f4ec"],["#a16207","#fdf1d2"],["#a21caf","#f8e6fb"],["#0e7490","#dff3f8"],["#b4411f","#fde8e0"]];
-const tot=(id,weekly)=>logs.filter(l=>l.sid==id&&l.ok&&(!weekly||l.t>wk)).reduce((a,l)=>a+l.pts,0);
-const rank=(c,weekly)=>students.filter(s=>s.class==c).map(s=>({...s,p:tot(s.id,weekly)})).sort((a,b)=>b.p-a.p);
+const tot=(id,p)=>{const f=since(p);return logs.filter(l=>l.sid==id&&l.ok&&l.t>=f).reduce((a,l)=>a+l.pts,0)};
+const rank=(c,p)=>students.filter(s=>s.class==c).map(s=>({...s,p:tot(s.id,p)})).sort((a,b)=>b.p-a.p);
+const sg=n=>n<0?"−"+(-n):"+"+n;
 const ini=n=>esc(Array.from(n||"?")[0]);
 const av=n=>`<span class=av>${ini(n)}</span>`;
 const empty=(ic,t)=>`<div class="card empty"><div class=ei>${ic}</div>${t}</div>`;
-const toast=t=>{const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)};
+const toast=(t,undo)=>{const e=document.createElement("div");e.className="toast";const m=document.createElement("span");m.textContent=t;e.appendChild(m);if(undo){const b=document.createElement("button");b.textContent="പഴയപടിയാക്കുക";b.onclick=()=>{undo();e.remove()};e.appendChild(b)}document.body.appendChild(e);setTimeout(()=>e.remove(),undo?6000:2200)};
 window.logout=()=>{unsub.forEach(u=>u());unsub=[];signOut(auth)};
-window.go=t=>{tab=t;fresh=true;render();scrollTo(0,0)};window.setCls=c=>{cls=c;render()};window.setMode=m=>{mode=m;err="";render()};
+window.go=t=>{tab=t;q="";fresh=true;render();scrollTo(0,0)};window.setCls=c=>{cls=c;render()};window.setMode=m=>{mode=m;err="";render()};
+window.setQ=v=>{q=v.toLowerCase();render()};
+const searchBar=ph=>`<div class="search-box"><span class="search-ico">${I.search}</span><input value="${esc(q)}" placeholder="${ph}" oninput="setQ(this.value)"></div>`;
+const filt=c=>students.filter(s=>s.class==c&&(!q||s.name.toLowerCase().includes(q)));
 window.login=async()=>{const e=$("#em").value.trim(),p=$("#pw").value;try{mode=="in"?await signInWithEmailAndPassword(auth,e,p):await createUserWithEmailAndPassword(auth,e,p)}catch(x){err="പ്രവേശിക്കാൻ കഴിഞ്ഞില്ല: ഇമെയിൽ/പാസ്‌വേഡ് പരിശോധിക്കുക (പാസ്‌വേഡ് 6+ അക്ഷരം)";render()}};
 window.claim=async()=>{await setDoc(doc(db,"settings","teacher"),{uid:user.uid,email:user.email});isT=true;render()};
 window.addStudent=async()=>{const n=$("#sn").value.trim();if(!n)return;await addDoc(collection(db,"students"),{name:n,class:+$("#sc").value,parent:$("#sp").value.trim().toLowerCase(),points:0});$("#sn").value="";$("#sp").value="";toast("കുട്ടിയെ ചേർത്തു")};
 window.delStudent=async id=>{if(confirm("ഈ കുട്ടിയെ ഒഴിവാക്കണോ?"))await deleteDoc(doc(db,"students",id))};
 window.editParent=async id=>{const s=students.find(x=>x.id==id),v=prompt("രക്ഷിതാവിന്റെ ഇമെയിൽ",s.parent||"");if(v!==null)await updateDoc(doc(db,"students",id),{parent:v.trim().toLowerCase()})};
 window.addLog=async(sid,type)=>{let pts=TYPES[type][1];if(isT){const v=prompt(TYPES[type][0]+" - പോയിന്റ്",pts);if(v===null)return;pts=+v||0}
- await addDoc(collection(db,"logs"),{sid,type,pts,t:Date.now(),by:isT?"t":"p",ok:isT});toast(isT?"പോയിന്റ് ചേർത്തു":"അധ്യാപകന്റെ അനുമതിക്ക് അയച്ചു")};
+ const r=await addDoc(collection(db,"logs"),{sid,type,pts,t:Date.now(),by:isT?"t":"p",ok:isT});toast(isT?"പോയിന്റ് രേഖപ്പെടുത്തി":"അധ്യാപകന്റെ അനുമതിക്ക് അയച്ചു",()=>deleteDoc(doc(db,"logs",r.id)))};
 window.approve=id=>updateDoc(doc(db,"logs",id),{ok:true});
 window.editLog=async id=>{const l=logs.find(x=>x.id==id),v=prompt("പോയിന്റ് തിരുത്തുക (0 = ഒഴിവാക്കുക)",l.pts);if(v===null)return;+v?updateDoc(doc(db,"logs",id),{pts:+v}):deleteDoc(doc(db,"logs",id))};
+window.delLog=id=>{if(confirm("ഈ മാർക്ക് ഒഴിവാക്കണോ?"))deleteDoc(doc(db,"logs",id))};
+window.toggleHist=id=>{hist=hist==id?null:id;render()};
+const fmt=t=>new Date(t).toLocaleString("ml-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const histRows=sid=>{const L=logs.filter(l=>l.sid==sid).sort((a,b)=>b.t-a.t).slice(0,15);return `<div class=hl>${L.map(l=>{const a=act(l.type);return `<div class=hr><span class=hi>${a[2]}</span><span class=ht><b>${esc(a[0])}</b><span class=sm>${fmt(l.t)}${l.by=="p"?" · രക്ഷിതാവ്":""}${l.ok?"":" · അനുമതി കാത്തിരിക്കുന്നു"}</span></span><b class="hp ${l.pts<0?"neg":""}">${sg(l.pts)}</b><button class=ib onclick="editLog('${l.id}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delLog('${l.id}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></div>`}).join("")||`<div class=sm style="text-align:center;padding:10px">ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല</div>`}</div>`};
+const starKey=(c,p)=>(p=="m"?"mstar":"star")+c;
+const spOf=(c,p)=>{const sp=stars[starKey(c,p)];return sp&&sp.t>=since(p)?sp:null};
+const starKid=(c,p)=>{const sp=spOf(c,p),r=rank(c,p),auto=r[0]&&r[0].p>0?r[0]:null;return (sp&&students.find(x=>x.id==sp.sid))||auto};
+window.setPer=p=>{per=p;render()};
+const perTabs=()=>`<div class="seg sm">${[["w","ആഴ്ച"],["m","മാസം"],["a","ആകെ"]].map(x=>`<button class="${per==x[0]?"on":""}" onclick="setPer('${x[0]}')">${x[1]}</button>`).join("")}</div>`;
+window.setAdate=v=>{if(v){adate=v;render()}};
+window.toggleAbs=async sid=>{const id=adate+"_"+sid,ex=attend.find(a=>a.id==id);if(ex)await deleteDoc(doc(db,"attendance",id));else await setDoc(doc(db,"attendance",id),{sid,date:adate,class:(students.find(x=>x.id==sid)||{}).class})};
+const abDays=sid=>attend.filter(a=>a.sid==sid&&a.date.slice(0,7)==dstr(new Date()).slice(0,7)).map(a=>a.date).sort().map(d=>+d.slice(8)+"/"+d.slice(5,7));
+const absInfo=sid=>{const d=abDays(sid);return d.length?d.length+" ദിവസം ("+d.join(", ")+")":"ഇല്ല"};
+const attPct=sid=>{const abs=abDays(sid).length,dt=new Date().getDate(),wd=Math.max(1,dt-Math.floor(dt/7));return Math.max(0,Math.min(100,Math.round(((wd-abs)/wd)*100)))};
+window.pickPhoto=c=>{if(!starKid(c,per)){toast("ആദ്യം താരത്തെ തിരഞ്ഞെടുക്കുക");return}photoCls=c;$("#ph").value="";$("#ph").click()};
+window.uploadPhoto=inp=>{const f=inp.files[0];if(!f)return;const c=photoCls,k=starKid(c,per);if(!k)return;const url=URL.createObjectURL(f),img=new Image();
+ img.onload=async()=>{const z=256,cv=document.createElement("canvas");cv.width=cv.height=z;const m=Math.min(img.width,img.height);cv.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);
+  try{await setDoc(doc(db,"settings",starKey(c,per)),{sid:k.id,t:Date.now(),photo:cv.toDataURL("image/jpeg",.82)});toast("ഫോട്ടോ ചേർത്തു")}catch(e){toast("ഫോട്ടോ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല")}};
+ img.onerror=()=>toast("ഫോട്ടോ തുറക്കാൻ കഴിഞ്ഞില്ല");img.src=url};
+window.rmPhoto=c=>{const sp=spOf(c,per);if(sp)setDoc(doc(db,"settings",starKey(c,per)),{sid:sp.sid,t:sp.t,photo:null})};
 const alist=()=>Object.keys(TYPES).map(id=>({id,name:TYPES[id][0],pts:TYPES[id][1],icon:TYPES[id][2]}));
 const saveActs=l=>setDoc(doc(db,"settings","activities"),{list:l});
-window.addAct=async()=>{const n=$("#an").value.trim();if(!n)return;await saveActs([...alist(),{id:"a"+Date.now(),name:n,icon:$("#ai").value,pts:+$("#ap").value||1}]);toast("ആക്ടിവിറ്റി ചേർത്തു")};
-window.editAct=async id=>{const a=TYPES[id],n=prompt("പേര്",a[0]);if(n===null)return;const p=prompt("പോയിന്റ്",a[1]);if(p===null)return;await saveActs(alist().map(x=>x.id==id?{...x,name:n.trim()||x.name,pts:+p||x.pts}:x))};
+window.addAct=async()=>{const n=$("#an").value.trim();if(!n)return;await saveActs([...alist(),{id:"a"+Date.now(),name:n,icon:$("#ai").value,pts:Math.abs(+$("#ap").value||1)*(+$("#asg").value||1)}]);$("#an").value="";toast("ആക്ടിവിറ്റി ചേർത്തു")};
+window.editAct=async id=>{const a=TYPES[id],n=prompt("പേര്",a[0]);if(n===null)return;const p=prompt("പോയിന്റ് (കുറയ്ക്കാൻ - ചിഹ്നം ചേർക്കുക, ഉദാ: -2)",a[1]);if(p===null)return;await saveActs(alist().map(x=>x.id==id?{...x,name:n.trim()||x.name,pts:+p||x.pts}:x))};
 window.delAct=async id=>{if(alist().length<2){alert("ഒരു ആക്ടിവിറ്റിയെങ്കിലും വേണം");return}if(confirm("ഈ ആക്ടിവിറ്റി ഒഴിവാക്കണോ? പഴയ പോയിന്റുകൾ നിലനിൽക്കും."))await saveActs(alist().filter(x=>x.id!=id))};
-window.setStar=(c,sid)=>{setDoc(doc(db,"settings","star"+c),{sid,t:Date.now()});toast("ഈ ആഴ്ചയിലെ താരം തിരഞ്ഞെടുത്തു")};
+window.setStar=(c,sid)=>{const sp=spOf(c,per),same=sp&&sp.sid==sid;setDoc(doc(db,"settings",starKey(c,per)),{sid,t:Date.now(),photo:same?(sp.photo||null):null});toast(per=="m"?"ഈ മാസത്തിലെ താരം തിരഞ്ഞെടുത്തു":"ഈ ആഴ്ചയിലെ താരം തിരഞ്ഞെടുത്തു")};
 function start(){
  unsub.push(onSnapshot(collection(db,"students"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
  unsub.push(onSnapshot(collection(db,"logs"),s=>{logs=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
  unsub.push(onSnapshot(doc(db,"settings","activities"),d=>{TYPES=d.exists()?Object.fromEntries(d.data().list.map(a=>[a.id,[a.name,a.pts,a.icon]])):{...DEF};render()}));
- [3,8].forEach(c=>unsub.push(onSnapshot(doc(db,"settings","star"+c),d=>{stars[c]=d.exists()?d.data():null;render()})));
+ unsub.push(onSnapshot(collection(db,"attendance"),s=>{attend=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+ [3,8].forEach(c=>["star","mstar"].forEach(k=>unsub.push(onSnapshot(doc(db,"settings",k+c),d=>{stars[k+c]=d.exists()?d.data():null;render()}))));
 }
 onAuthStateChanged(auth,async u=>{user=u;$("#out").style.display=u?"":"none";if(!u){render();return}
  try{const t=await getDoc(doc(db,"settings","teacher"));isT=t.exists()&&t.data().uid==u.uid;window.noTeacher=!t.exists()}catch(e){}
  tab=isT?"students":"home";fresh=true;start();render()});
 const today=()=>new Date().toLocaleDateString("ml-IN",{weekday:"long",day:"numeric",month:"long"});
 const hero=(title,stats)=>`<div class=hero><div class=sal>السلام عليكم</div><h2>${title}</h2><div class=dt>${today()}</div><div class=stats>${stats.map(s=>`<div class="stat ${s[2]||""}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>`;
-function starBox(c){const sp=stars[c],r=rank(c,true),auto=r[0]&&r[0].p>0?r[0]:null;const s=sp?students.find(x=>x.id==sp.sid):auto;
- return `<div class=starc><div class=big>${I.star.replace('stroke-width="1.8"','stroke-width="1.4" fill="currentColor" fill-opacity=".18"')}</div><div><div class=lb>ഈ ആഴ്ചയിലെ താരം · ${c}-ാം ക്ലാസ്</div><div class=sn>${s?esc(s.name):"ഇതുവരെ ആരുമില്ല"}</div>${s&&!sp?"<div class=sub>ഏറ്റവും കൂടുതൽ പോയിന്റ് നേടിയ കുട്ടി</div>":""}</div></div>`}
+function starBox(c){const sp=spOf(c,per),s=starKid(c,per),ph=sp&&sp.photo&&s&&sp.sid==s.id?sp.photo:null;
+ const left=ph?`<div class=sph><img src="${ph}" alt=""><span class=sb>${I.star}</span></div>`:`<div class=big>${I.star.replace('stroke-width="1.8"','stroke-width="1.4" fill="currentColor" fill-opacity=".18"')}</div>`;
+ const ctl=isT&&s?`<div class=sctl><button class=gh onclick="pickPhoto(${c})">${I.cam}${ph?"ഫോട്ടോ മാറ്റുക":"ഫോട്ടോ ചേർക്കുക"}</button>${ph?`<button class=gh onclick="rmPhoto(${c})">ഫോട്ടോ ഒഴിവാക്കുക</button>`:""}</div>`:"";
+ return `<div class=starc>${left}<div><div class=lb>${per=="m"?"ഈ മാസത്തിലെ താരം":"ഈ ആഴ്ചയിലെ താരം"} · ${c}-ാം ക്ലാസ് ${per=="m"?'<span class="badge-m">★ MONTHLY</span>':""}</div><div class=sn>${s?esc(s.name):"ഇതുവരെ ആരുമില്ല"}</div>${s&&!sp?"<div class=sub>ഏറ്റവും കൂടുതൽ പോയിന്റ് നേടിയ കുട്ടി</div>":""}${ctl}</div></div>`}
 const podium=r=>{if(!r.length)return"";return `<div class=podium>${[1,0,2].filter(i=>r[i]).map(i=>{const s=r[i];return `<div class="pd p${i+1}">${i==0?`<div class=crown>${I.crown}</div>`:""}<div class=pav>${ini(s.name)}</div><div class=pn>${esc(s.name)}</div><div class=pp>${s.p} പോയിന്റ്</div><div class=bar>${i+1}</div></div>`}).join("")}</div>`};
-const rl=(r,from,t)=>r.slice(from).map((s,j)=>{const i=j+from,sel=stars[cls]&&stars[cls].sid==s.id;return `<div class="card row c${cls}"><span class=who><span class=rk>${i+1}</span><span class=nm>${esc(s.name)}</span></span><span class=acts2><span class=pts><b>${s.p}</b></span>${t?`<button class="ib gd ${sel?"on":""}" onclick="setStar(${cls},'${s.id}')" aria-label="താരം">${I.star}</button>`:""}</span></div>`}).join("");
+const rl=(r,from,t)=>r.slice(from).map((s,j)=>{const i=j+from,sel=(spOf(cls,per)||{}).sid==s.id;return `<div class="card row c${cls}"><span class=who><span class=rk>${i+1}</span><span class=nm>${esc(s.name)}</span></span><span class=acts2><span class=pts><b>${s.p}</b></span>${t&&per!="a"?`<button class="ib gd ${sel?"on":""}" onclick="setStar(${cls},'${s.id}')" aria-label="താരം">${I.star}</button>`:""}</span></div>`}).join("");
 const clsTabs=()=>`<div class=seg><button class="t3 ${cls==3?"on":""}" onclick="setCls(3)">3-ാം ക്ലാസ്</button><button class="t8 ${cls==8?"on":""}" onclick="setCls(8)">8-ാം ക്ലാസ്</button></div>`;
 const navBtn=(k,i,l)=>`<button class="${tab==k?"on":""}" onclick="go('${k}')">${I[i]}${l}</button>`;
-const tiles=sid=>Object.keys(TYPES).map((k,i)=>{const p=PAL[i%PAL.length];return `<button class=tile style="--tc:${p[0]};--tb:${p[1]}" onclick="addLog('${sid}','${k}')"><span class=e>${TYPES[k][2]}</span>${esc(TYPES[k][0])}<em>+${TYPES[k][1]}</em></button>`}).join("");
+const tiles=(sid,par)=>Object.keys(TYPES).map((k,i)=>({k,i})).filter(x=>!par||TYPES[x.k][1]>0).map(({k,i})=>{const p=TYPES[k][1]<0?["#a32b1c","#fde7e3"]:PAL[i%PAL.length];return `<button class=tile style="--tc:${p[0]};--tb:${p[1]}" onclick="addLog('${sid}','${k}')"><span class=e>${TYPES[k][2]}</span>${esc(TYPES[k][0])}<em>${sg(TYPES[k][1])}</em></button>`}).join("");
 function render(){const A=$("#app"),N=$("#nav");document.body.classList.toggle("auth",!user);$("#out").innerHTML=I.out;A.className=fresh?"in":"";fresh=false;
  if(!user){N.innerHTML="";A.innerHTML=`<div class=login><div class=lgt><svg class=mk viewBox="0 0 40 40"><g fill="#d9b25f"><rect x="7" y="7" width="26" height="26" rx="3"/><rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="7" fill="#04251d"/><circle cx="20" cy="20" r="3" fill="#d9b25f"/></svg><div class=lgar>تعليم القرآن</div><div class=lgen>TA'LEEM</div><div class=lgtag>കുട്ടികളുടെ പഠന പുരോഗതി ഒരിടത്ത്</div></div><div class=sheet><div class=bism>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h3>${mode=="in"?"സ്വാഗതം":"രക്ഷിതാവ് രജിസ്ട്രേഷൻ"}</h3><input id=em type=email placeholder="ഇമെയിൽ" autocomplete=email><input id=pw type=password placeholder="പാസ്‌വേഡ്" autocomplete=current-password><button class=btn onclick="login()">${mode=="in"?"പ്രവേശിക്കുക":"അക്കൗണ്ട് ഉണ്ടാക്കുക"}</button><p class=err>${err}</p><p class=alt onclick="setMode('${mode=="in"?"up":"in"}')">${mode=="in"?"രക്ഷിതാവാണോ? പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക":"ലോഗിനിലേക്ക് മടങ്ങുക"}</p></div></div>`;return}
  if(window.noTeacher&&!isT){A.innerHTML=`<div class="card"><b>അധ്യാപകനായി ഉറപ്പിക്കണോ?</b><p class=sm>അധ്യാപകനാണെങ്കിൽ മാത്രം അമർത്തുക. ഇത് ഒരിക്കൽ മാത്രം.</p><button class=btn onclick="claim()">ഞാൻ അധ്യാപകനാണ്</button></div>`;N.innerHTML="";return}
- if(isT){N.innerHTML=navBtn("students","users","കുട്ടികൾ")+navBtn("points","star","പോയിന്റ്")+navBtn("acts","target","ആക്ടിവിറ്റി")+navBtn("rank","trophy","റാങ്ക്");
-  if(tab=="students"){const pend=logs.filter(l=>!l.ok).length,wt=logs.filter(l=>l.ok&&l.t>wk).reduce((a,l)=>a+l.pts,0);
-   A.innerHTML=hero("അധ്യാപക ഡാഷ്ബോർഡ്",[[students.length,"കുട്ടികൾ"],[wt,"ഈ ആഴ്ച പോയിന്റ്"],[pend,"അനുമതി കാത്തത്","g"]])+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card row c${s.class}"><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>${esc(s.parent||"രക്ഷിതാവ് ഇല്ല")}</span></span></span><span class=acts2><button class=ib onclick="editParent('${s.id}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delStudent('${s.id}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></span></div>`).join("")||empty(I.users,"ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))+`<details class=card ${addOpen?"open":""} ontoggle="addOpen=this.open"><summary><span class=pl>${I.plus}</span>പുതിയ കുട്ടിയെ ചേർക്കുക</summary><div class=fm><input id=sn placeholder="പേര്"><select id=sc><option value=3>3-ാം ക്ലാസ്<option value=8>8-ാം ക്ലാസ്</select><input id=sp type=email placeholder="രക്ഷിതാവിന്റെ ഇമെയിൽ"><button class=btn onclick="addStudent()">ചേർക്കുക</button></div></details>`}
-  if(tab=="points"){const pend=logs.filter(l=>!l.ok);A.innerHTML=(pend.length?`<div class=sec style="margin-top:0">അനുമതി കാത്തിരിക്കുന്നവ</div>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid),a=act(l.type);return `<div class="card pend row"><span class=who><span class=rk style="background:#fbefc9">${a[2]}</span><span><span class=nm>${esc(s?s.name:"?")}</span><br><span class=sm>${esc(a[0])} · +${l.pts}</span></span></span><span class=acts2><button class="ib ok" onclick="approve('${l.id}')" aria-label="അംഗീകരിക്കുക">${I.check}</button><button class=ib onclick="editLog('${l.id}')" aria-label="തിരുത്തുക">${I.edit}</button></span></div>`}).join(""):"")+clsTabs()+(students.filter(s=>s.class==cls).map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>ഈ ആഴ്ച +${tot(s.id,1)}</span></span></span><span class=pts><b>${tot(s.id)}</b><small>പോയിന്റ്</small></span></div><div class=tiles>${tiles(s.id)}</div></div>`).join("")||empty(I.users,"ഈ ക്ലാസ്സിൽ കുട്ടികളില്ല"))}
-  if(tab=="acts")A.innerHTML=`<div class="card"><b>പുതിയ ആക്ടിവിറ്റി</b><div style="height:10px"></div><input id=an placeholder="പേര് (ഉദാ: ഖുർആൻ പാരായണം)"><select id=ai>${["📖","📚","🕌","✅","🌙","🤲","✏️","🎨","🧹","🏃","🎤","🏆","⭐"].map(e=>`<option>${e}`).join("")}</select><input id=ap type=number inputmode=numeric placeholder="പോയിന്റ് (ഉദാ: 3)"><button class=btn onclick="addAct()">ചേർക്കുക</button></div><div class=sec>ഇപ്പോഴുള്ള ആക്ടിവിറ്റികൾ</div>`+Object.keys(TYPES).map((k,i)=>`<div class="card row"><span class=who><span class=rk style="background:${PAL[i%PAL.length][1]};font-size:20px">${TYPES[k][2]}</span><span><span class=nm>${esc(TYPES[k][0])}</span><br><span class=sm>${TYPES[k][1]} പോയിന്റ്</span></span></span><span class=acts2><button class=ib onclick="editAct('${k}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delAct('${k}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></span></div>`).join("");
-  if(tab=="rank"){const r=rank(cls);A.innerHTML=clsTabs()+starBox(cls)+podium(r)+(r.length?`<div class=sec>താരമാക്കാൻ ⭐ അമർത്തുക</div>`:"")+(rl(r,0,true)||empty(I.trophy,"കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല"))}
+ if(isT){N.innerHTML=navBtn("students","users","കുട്ടികൾ")+navBtn("points","star","പോയിന്റ്")+navBtn("att","cal","ഹാജർ")+navBtn("acts","target","ആക്ടിവിറ്റി")+navBtn("rank","trophy","റാങ്ക്");
+  if(tab=="students"){const pend=logs.filter(l=>!l.ok).length,wt=logs.filter(l=>l.ok&&l.t>wkS()).reduce((a,l)=>a+l.pts,0),L=filt(cls);
+   A.innerHTML=hero("അധ്യാപക ഡാഷ്ബോർഡ്",[[students.length,"കുട്ടികൾ"],[wt,"ഈ ആഴ്ച പോയിന്റ്"],[pend,"അനുമതി കാത്തത്","g"]])+clsTabs()+searchBar("കുട്ടിയുടെ പേര് തിരയുക...")+(L.map(s=>`<div class="card row c${s.class}"><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>${esc(s.parent||"രക്ഷിതാവ് ഇല്ല")}</span></span></span><span class=acts2><button class=ib onclick="editParent('${s.id}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delStudent('${s.id}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></span></div>`).join("")||empty(I.users,"കുട്ടികളെ കണ്ടെത്തിയില്ല"))+`<details class=card ${addOpen?"open":""} ontoggle="addOpen=this.open"><summary><span class=pl>${I.plus}</span>പുതിയ കുട്ടിയെ ചേർക്കുക</summary><div class=fm><input id=sn placeholder="പേര്"><select id=sc><option value=3>3-ാം ക്ലാസ്<option value=8>8-ാം ക്ലാസ്</select><input id=sp type=email placeholder="രക്ഷിതാവിന്റെ ഇമെയിൽ"><button class=btn onclick="addStudent()">ചേർക്കുക</button></div></details>`}
+  if(tab=="points"){const pend=logs.filter(l=>!l.ok),L=filt(cls);A.innerHTML=(pend.length?`<div class=sec style="margin-top:0">അനുമതി കാത്തിരിക്കുന്നവ</div>`+pend.map(l=>{const s=students.find(x=>x.id==l.sid),a=act(l.type);return `<div class="card pend row"><span class=who><span class=rk style="background:#fbefc9">${a[2]}</span><span><span class=nm>${esc(s?s.name:"?")}</span><br><span class=sm>${esc(a[0])} · ${sg(l.pts)}</span></span></span><span class=acts2><button class="ib ok" onclick="approve('${l.id}')" aria-label="അംഗീകരിക്കുക">${I.check}</button><button class=ib onclick="editLog('${l.id}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delLog('${l.id}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></span></div>`}).join(""):"")+clsTabs()+searchBar("കുട്ടിയുടെ പേര് തിരയുക...")+(L.map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=sm>ഈ ആഴ്ച ${sg(tot(s.id,"w"))} · ഈ മാസം ${sg(tot(s.id,"m"))}</span></span></span><span class=pts><b>${tot(s.id)}</b><small>പോയിന്റ്</small></span></div><div class=tiles>${tiles(s.id)}</div><button class=hbtn onclick="toggleHist('${s.id}')">${I.clock} ചരിത്രം · തിരുത്തുക / ഒഴിവാക്കുക</button>${hist==s.id?histRows(s.id):""}</div>`).join("")||empty(I.users,"കുട്ടികളെ കണ്ടെത്തിയില്ല"))}
+  if(tab=="att"){const allL=students.filter(s=>s.class==cls),L=filt(cls),ab=allL.filter(s=>attend.some(a=>a.id==adate+"_"+s.id)).length;
+   A.innerHTML=`<div class="card"><b>ഹാജർ രേഖപ്പെടുത്തുക</b><div style="height:10px"></div><input type=date id=ad value="${adate}" max="${dstr(new Date())}" onchange="setAdate(this.value)"><div class=sm>ഹാജരില്ലാത്ത (ആബ്സെന്റ്) കുട്ടികളെ മാത്രം അമർത്തിയാൽ മതി. ബാക്കിയുള്ളവർ ഹാജർ ആയി കണക്കാക്കും.</div></div>`+clsTabs()+`<div class=attsum><div><b>${allL.length-ab}</b><span>ഹാജർ</span></div><div class=ab><b>${ab}</b><span>ആബ്സെന്റ്</span></div></div>`+searchBar("കുട്ടിയുടെ പേര് തിരയുക...")+(L.map(s=>{const a=attend.some(x=>x.id==adate+"_"+s.id);return `<div class="card row c${s.class} attrow ${a?"absent":""}" onclick="toggleAbs('${s.id}')"><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><div class=att-meta><span class=sm>ഈ മാസം ലീവ്: ${abDays(s.id).length} ദിവസം</span><span class=att-pct>${attPct(s.id)}% ഹാജർ</span></div></span></span><span class="sw ${a?"on":""}">${a?"ആബ്സെന്റ്":"ഹാജർ"}</span></div>`}).join("")||empty(I.users,"കുട്ടികളെ കണ്ടെത്തിയില്ല"))}
+  if(tab=="acts")A.innerHTML=`<div class="card"><b>പുതിയ ആക്ടിവിറ്റി / അച്ചടക്കം</b><div style="height:10px"></div><input id=an placeholder="പേര് (ഉദാ: യൂണിഫോം ഇല്ല / ഖുർആൻ പാരായണം)"><select id=ai>${["⏰","👔","📖","📚","🕌","✅","🌙","🤲","✏️","🎨","🧹","🏃","🎤","🏆","⭐","⚠️"].map(e=>`<option>${e}`).join("")}</select><select id=asg><option value=1>＋ പോയിന്റ് കൂട്ടുക (നല്ല കാര്യങ്ങൾ)<option value=-1>− പോയിന്റ് കുറയ്ക്കുക (ലേറ്റ് / അച്ചടക്കം)</select><input id=ap type=number inputmode=numeric placeholder="എത്ര പോയിന്റ്? (ഉദാ: 2)"><button class=btn onclick="addAct()">ചേർക്കുക</button></div><div class=sec>ഇപ്പോഴുള്ള ആക്ടിവിറ്റികൾ</div>`+Object.keys(TYPES).map((k,i)=>`<div class="card row"><span class=who><span class=rk style="background:${TYPES[k][1]<0?"#fde7e3":PAL[i%PAL.length][1]};font-size:20px">${TYPES[k][2]}</span><span><span class=nm>${esc(TYPES[k][0])}</span><br><span class=sm>${sg(TYPES[k][1])} പോയിന്റ്</span></span></span><span class=acts2><button class=ib onclick="editAct('${k}')" aria-label="തിരുത്തുക">${I.edit}</button><button class="ib dn" onclick="delAct('${k}')" aria-label="ഒഴിവാക്കുക">${I.trash}</button></span></div>`).join("");
+  if(tab=="rank"){const r=rank(cls,per);A.innerHTML=clsTabs()+perTabs()+(per=="a"?"":starBox(cls))+podium(r)+(r.length&&per!="a"?`<div class=sec>${per=="m"?"ഈ മാസത്തിലെ താരമാക്കാൻ ⭐ അമർത്തുക":"ഈ ആഴ്ചയിലെ താരമാക്കാൻ ⭐ അമർത്തുക"}</div>`:"")+(rl(r,0,true)||empty(I.trophy,"കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല"))}
  }else{N.innerHTML=navBtn("home","home","എന്റെ കുട്ടികൾ")+navBtn("rank","trophy","റാങ്ക്");
   const mine=students.filter(s=>(s.parent||"")==user.email.toLowerCase());
-  if(tab=="home"){const wt=mine.reduce((a,s)=>a+tot(s.id,1),0);
-   A.innerHTML=hero(esc(user.email.split("@")[0]),[[mine.length,"കുട്ടികൾ"],[wt,"ഈ ആഴ്ച പോയിന്റ്","g"],[mine.reduce((a,s)=>a+tot(s.id),0),"ആകെ പോയിന്റ്"]])+(mine.length?mine.map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=chip>${s.class}-ാം ക്ലാസ്</span></span></span><span class=pts><b>${tot(s.id)}</b><small>പോയിന്റ്</small></span></div><div class=sec style="margin:14px 2px 0">ഇന്ന് ചെയ്തത് അറിയിക്കുക</div><div class=tiles style="margin-top:8px">${tiles(s.id)}</div></div>`).join(""):empty(I.users,`നിങ്ങളുടെ ഇമെയിലിൽ കുട്ടികളെ ചേർത്തിട്ടില്ല. അധ്യാപകനോട് പറയുക.<br><span class=sm>${esc(user.email)}</span>`))}
-  if(tab=="rank"){const r=rank(cls);A.innerHTML=clsTabs()+starBox(cls)+podium(r)+(rl(r,3,false)||(r.length?"":empty(I.trophy,"കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല")))}
+  if(tab=="home"){const wt=mine.reduce((a,s)=>a+tot(s.id,"w"),0);
+   A.innerHTML=hero(esc(user.email.split("@")[0]),[[wt,"ഈ ആഴ്ച","g"],[mine.reduce((a,s)=>a+tot(s.id,"m"),0),"ഈ മാസം"],[mine.reduce((a,s)=>a+tot(s.id),0),"ആകെ"]])+(mine.length?mine.map(s=>`<div class="card c${s.class}"><div class=row><span class=who>${av(s.name)}<span><span class=nm>${esc(s.name)}</span><br><span class=chip>${s.class}-ാം ക്ലാസ്</span></span></span><span class=pts><b>${tot(s.id)}</b><small>പോയിന്റ്</small></span></div><div class=att-meta style="margin-top:10px"><span class=sm>ഈ മാസം ലീവ്: ${absInfo(s.id)}</span><span class=att-pct>${attPct(s.id)}% ഹാജർ</span></div><div class=sec style="margin:12px 2px 0">ഇന്ന് ചെയ്തത് അറിയിക്കുക</div><div class=tiles style="margin-top:8px">${tiles(s.id,1)}</div></div>`).join(""):empty(I.users,`നിങ്ങളുടെ ഇമെയിലിൽ കുട്ടികളെ ചേർത്തിട്ടില്ല. അധ്യാപകനോട് പറയുക.<br><span class=sm>${esc(user.email)}</span>`))}
+  if(tab=="rank"){const r=rank(cls,per);A.innerHTML=clsTabs()+perTabs()+(per=="a"?"":starBox(cls))+podium(r)+(rl(r,3,false)||(r.length?"":empty(I.trophy,"കുട്ടികളെ ഇതുവരെ ചേർത്തിട്ടില്ല")))}
  }}
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
