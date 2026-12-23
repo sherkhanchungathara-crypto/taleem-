@@ -158,9 +158,9 @@ nav button{min-width:0;font-size:11px}.gm{display:flex;justify-content:space-bet
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,getDoc,setDoc,addDoc,runTransaction,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,getFirestore,collection,doc,getDoc,setDoc,addDoc,runTransaction,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBi56zif3URH1416Y60fqu645UGIglF7s4",authDomain:"tha-leemul-quran.firebaseapp.com",projectId:"tha-leemul-quran",storageBucket:"tha-leemul-quran.firebasestorage.app",messagingSenderId:"905746192715",appId:"1:905746192715:web:a6fc26f954dd6337f3f0ce"});
-const auth=getAuth(app),db=getFirestore(app);
+const auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 const DEF={homework:["ഹോംവർക്ക്",5,"📚",true],namaz:["നമസ്കാരം",2,"🕌",true],attendance:["ഹാജർ",1,"✅",true]};
 const DEFL=Object.entries(DEF).map(([id,a])=>({id,name:a[0],pts:a[1],icon:a[2],parentAllowed:a[3]}));
 let ACTS=DEFL;
